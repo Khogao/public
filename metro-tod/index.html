@@ -688,41 +688,45 @@ const lgRoads = L.layerGroup();
   }).addTo(lgRoads));
 });
 
-// 4. Metro 29 lines + CAD QH07D 450 Stations & 12 Depots + Portcoast 353 Stations
+// 4. Metro 29 lines + Clean Deduplicated Stations & Depots (Cartographic Atelier Z-Order)
+[['pMetroCase',430],['pMetroLine',440],['pMetroSta',450]].forEach(([nm,z]) => { if(!map.getPane(nm)){ const pn=map.createPane(nm); pn.style.zIndex=z; } });
 const lgMetro = L.layerGroup();
-(D.mlines||[]).forEach(m => m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {color: m.c||'#2563eb', weight: m.id==='TTLT'?3.8:3, opacity: 0.92, dashArray: m.id==='TTLT'?'8 5':null}).on('click', e => {
-  if(measureMode) return; L.DomEvent.stopPropagation(e);
-  showCard(`${m.id} · QĐ 1125`, m.c||'#2563eb', `<h4>${m.n}</h4>Chiều dài tuyến: <b>~${m.km} km</b>`, e.latlng.lat, e.latlng.lng);
-}).addTo(lgMetro)));
+(D.mlines||[]).forEach(m => {
+  const isRail = m.id === 'TTLT' || /Bắc.?Nam|Long Thành/i.test(m.n||'');
+  const lineCol = isRail ? '#0f766e' : '#1d4ed8';
+  m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {pane:'pMetroLine', color: lineCol, weight: isRail?3.2:2.6, opacity: 0.94, lineCap:'round', lineJoin:'round', dashArray: isRail?'8 5':null}).on('click', e => {
+    if(measureMode) return; L.DomEvent.stopPropagation(e);
+    showCard(`${m.id} · QĐ 1125`, lineCol, `<h4>${m.n}</h4>Chiều dài tuyến: <b>~${m.km} km</b>`, e.latlng.lat, e.latlng.lng);
+  }).addTo(lgMetro));
+});
 
 const lgCadSta = L.layerGroup();
-(D.cad_sta||[]).forEach(s => {
-  const isTC = s.k === 'Ga Trung chuyển', isNg = s.k === 'Ga Ngầm';
-  const fill = isTC ? '#dc2626' : (isNg ? '#1d4ed8' : '#0d9488');
-  L.circleMarker([s.y, s.x], {radius: isTC ? 5 : 3.4, color:'#fff', weight:1.1, fillColor: fill, fillOpacity:0.95}).on('click', e => {
-    if(measureMode) return; L.DomEvent.stopPropagation(e);
-    showCard(`${s.k} · CAD QH07D`, fill, `<h4>${s.k} (${s.id})</h4>Tọa độ gốc CAD QHC 2040–2060 (QH07D)`, e.latlng.lat, e.latlng.lng);
-  }).addTo(lgCadSta);
-});
 (D.cad_dep||[]).forEach(d => {
-  L.circleMarker([d.y, d.x], {radius: 6, color:'#581c87', weight:2, fillColor:'#c084fc', fillOpacity:0.95}).on('click', e => {
-    if(measureMode) return; L.DomEvent.stopPropagation(e);
-    showCard('Depot CAD QH07D', '#7e22ce', `<h4>${d.n}</h4>Depot ĐSĐT theo CAD QHC 2040–2060`, e.latlng.lat, e.latlng.lng);
-  }).addTo(lgCadSta);
-  searchIdx.push({k: norm(d.n+' depot'), lbl: d.n, sub: 'Depot ĐSĐT (CAD QH07D)', lat: d.y, lon: d.x, z: 14});
+  searchIdx.push({k: norm(d.n+' depot'), lbl: d.n, sub: 'Depot ĐSĐT (QĐ 1125)', lat: d.y, lon: d.x, z: 14});
 });
 
 const lgSta = L.layerGroup();
+const staZoomNodes = [];
 (D.msta||[]).forEach(s => {
-  L.circleMarker([s.y, s.x], {radius: 3.5, color:'#fff', weight:1, fillColor: s.c||'#0f172a', fillOpacity:0.95}).on('click', e => {
+  const mk = L.circleMarker([s.y, s.x], {pane:'pMetroSta', radius: 3.4, color:'#1e3a8a', weight:1.7, fillColor:'#ffffff', fillOpacity:0.98}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
-    showCard(s.id, s.c||'#0f172a', `<h4>${s.n}</h4>Nhà ga Đường sắt đô thị TP.HCM`, e.latlng.lat, e.latlng.lng);
+    showCard(s.id, '#1e3a8a', `<h4>${s.n}</h4>Nhà ga Đường sắt đô thị TP.HCM`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgSta);
+  staZoomNodes.push(mk);
   searchIdx.push({k: norm(s.n+' '+s.id+' ga metro'), lbl: s.n+' ('+s.id+')', sub: 'Nhà ga ĐSĐT', lat: s.y, lon: s.x, z: 16});
 });
 (D.mdep||[]).forEach(d => {
-  L.circleMarker([d.y, d.x], {radius: 5.5, color:'#581c87', weight:1.8, fillColor:'#c084fc', fillOpacity:0.9}).addTo(lgSta);
+  L.circleMarker([d.y, d.x], {pane:'pMetroSta', radius: 4.6, color:'#ffffff', weight:1.8, fillColor:'#334155', fillOpacity:0.95}).on('click', e => {
+    if(measureMode) return; L.DomEvent.stopPropagation(e);
+    showCard('Depot ĐSĐT', '#334155', `<h4>${d.n||'Depot Metro'}</h4>Khu kỹ thuật & Depot ĐSĐT TP.HCM`, e.latlng.lat, e.latlng.lng);
+  }).addTo(lgSta);
 });
+const syncStaZoom = () => {
+  const z = map.getZoom();
+  const r = z <= 11 ? 0 : (z <= 13 ? 2.6 : (z <= 15 ? 3.8 : 4.8));
+  staZoomNodes.forEach(mk => mk.setStyle({radius: r, opacity: r ? 1 : 0, fillOpacity: r ? 0.98 : 0}));
+};
+map.on('zoomend', syncStaZoom); setTimeout(syncStaZoom, 150);
 
 const lgTod = L.layerGroup().addTo(map);
 (D.tres||[]).forEach(r => L.polygon(r.g.map(rg => rg.map(c => [c[1], c[0]])), {color:'#d97706', weight:1.8, fillColor:'#f59e0b', fillOpacity:0.28}).on('click', e => {
@@ -787,7 +791,7 @@ D.groups.forEach(([gid, gn, gc]) => {
 });
 addChk('g-inf', 'Ranh Phường / Xã (QĐ 7308)', 'background:none;border:1.5px dashed #334155', lgWards, true, 'box', 'wards');
 addChk('g-inf', 'Giao thông đường bộ & Cầu (QĐ 7308)', 'background:#475569', lgRoads, false, '', 'roads');
-const lgMetroAll = L.layerGroup([lgMetro, lgCadSta, lgSta]);
+const lgMetroAll = L.layerGroup([lgMetro, lgSta]);
 addChk('g-inf', 'Mạng lưới Metro, Nhà ga & Hub ngầm', 'background:#2563eb', lgMetroAll, true, '', 'metro');
 lgMetroAll.addTo(map);
 addChk('g-inf', 'Vùng TOD & Quỹ đất dự trữ TOD', 'background:#d97706', lgTod, true, 'box', 'tod');
@@ -1132,7 +1136,7 @@ qEl.addEventListener('input', () => {
   // 3 Underground Hubs (Ben Thanh, Tan Son Nhat, Thu Thiem)
   UP26.underground_hubs.forEach(h => {
     const m = L.circleMarker([h.lat, h.lon], {
-      radius: 7, color: '#f3cf7a', weight: 2.5, fillColor: '#0f1b33', fillOpacity: 0.95
+      pane: 'pMetroSta', radius: 7.5, color: '#d4a64a', weight: 2.6, fillColor: '#0f1b33', fillOpacity: 0.98
     }).addTo(lgTod26Hub);
     m.bindTooltip(`<b>⬇ ${esc(h.name)}</b>`, {direction:'top', offset:[0,-6]});
     m.on('click', e => {
@@ -1983,8 +1987,8 @@ qEl.addEventListener('input', () => {
       const syncCasing = () => {
         const isSat = document.querySelector('#bm-seg .sbtn.act')?.dataset.bm === 'sat';
         document.getElementById('map')?.classList.toggle('bm-sat', !!isSat);
-        const z = map.getZoom(), wc = z <= 11 ? 4.0 : (z <= 13 ? 5.2 : 6.6);
-        cases.forEach(c => c.setStyle({weight:wc, color:isSat?'rgba(10,18,32,.86)':'#ffffff'}));
+        const z = map.getZoom(), wc = z <= 11 ? 4.2 : (z <= 13 ? 5.4 : 6.4);
+        cases.forEach(c => c.setStyle({weight:wc, color:isSat?'rgba(10,18,32,.88)':'rgba(255,255,255,.94)'}));
       };
       map.on('zoomend', syncCasing);
       if(typeof window.setBase === 'function' && !window.setBase._carto){
