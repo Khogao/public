@@ -1984,6 +1984,18 @@ qEl.addEventListener('input', () => {
     if(!map.getPane('pMetro')){
       const pn = map.createPane('pMetro'); pn.style.zIndex = 435;
     }
+    if(!map.getPane('pSta')){
+      const pn = map.createPane('pSta'); pn.style.zIndex = 445;
+    }
+    [typeof lgSta !== 'undefined' ? lgSta : null, typeof lgCadSta !== 'undefined' ? lgCadSta : null].forEach(grp => {
+      if(!grp || grp._cartoPaneMoved) return;
+      grp._cartoPaneMoved = true;
+      const items = [];
+      grp.eachLayer(l => items.push(l));
+      items.forEach(l => {
+        if(l && l.options){ grp.removeLayer(l); l.options.pane = 'pSta'; grp.addLayer(l); }
+      });
+    });
     if(typeof lgMetro !== 'undefined' && lgMetro && !lgMetro._cartoCased){
       lgMetro._cartoCased = true;
       const origLines = [];
