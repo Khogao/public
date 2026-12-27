@@ -693,8 +693,8 @@ const lgRoads = L.layerGroup();
 const lgMetro = L.layerGroup();
 (D.mlines||[]).forEach(m => {
   const isRail = m.id === 'TTLT' || /Bắc.?Nam|Long Thành/i.test(m.n||'');
-  const lineCol = isRail ? '#0f766e' : '#1d4ed8';
-  m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {pane:'pMetroLine', color: lineCol, weight: isRail?3.2:2.6, opacity: 0.94, lineCap:'round', lineJoin:'round', dashArray: isRail?'8 5':null}).on('click', e => {
+  const lineCol = m.c || (isRail ? '#0f766e' : '#2563eb');
+  m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {pane:'pMetroLine', color: lineCol, weight: isRail?3.4:2.8, opacity: 0.95, lineCap:'round', lineJoin:'round', dashArray: isRail?'8 5':null}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard(`${m.id} · QĐ 1125`, lineCol, `<h4>${m.n}</h4>Chiều dài tuyến: <b>~${m.km} km</b>`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgMetro));
@@ -708,9 +708,10 @@ const lgCadSta = L.layerGroup();
 const lgSta = L.layerGroup();
 const staZoomNodes = [];
 (D.msta||[]).forEach(s => {
-  const mk = L.circleMarker([s.y, s.x], {pane:'pMetroSta', radius: 3.4, color:'#1e3a8a', weight:1.7, fillColor:'#ffffff', fillOpacity:0.98}).on('click', e => {
+  const sc = s.c || '#1e3a8a';
+  const mk = L.circleMarker([s.y, s.x], {pane:'pMetroSta', radius: 3.4, color: sc, weight:1.8, fillColor:'#ffffff', fillOpacity:0.98}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
-    showCard(s.id, '#1e3a8a', `<h4>${s.n}</h4>Nhà ga Đường sắt đô thị TP.HCM`, e.latlng.lat, e.latlng.lng);
+    showCard(s.id, sc, `<h4>${s.n}</h4>Nhà ga Đường sắt đô thị TP.HCM`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgSta);
   staZoomNodes.push(mk);
   searchIdx.push({k: norm(s.n+' '+s.id+' ga metro'), lbl: s.n+' ('+s.id+')', sub: 'Nhà ga ĐSĐT', lat: s.y, lon: s.x, z: 16});
