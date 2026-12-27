@@ -201,6 +201,9 @@ button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:activ
 .btn svg{width:15px;height:15px;flex:none;display:inline-block}
 .audit-scroll{position:relative;box-shadow:inset 0 -14px 14px -12px rgba(15,27,51,.14)}
 /*FEEL26_EXTRA_END*/
+.desk-tbl{overflow-x:clip!important;overflow-y:visible!important}
+.desk-tbl .tbl thead th{position:sticky;top:var(--ctrl-h,132px);z-index:6;background:#f8fafc;box-shadow:0 2px 6px rgba(15,27,51,.08)}
+@media (max-width:1180px){.desk-tbl{overflow-x:auto!important}.desk-tbl .tbl thead th{top:0}}
 </style>
 </head>
 <body>
@@ -458,7 +461,9 @@ function render(){
   }).join('');
 }
 
-document.getElementById('q').addEventListener('input', e=>{state.q=e.target.value.trim();render();});
+document.getElementById('q').addEventListener('input', e=>{state.q=e.target.value.trim();
+const __ctrlEl=document.querySelector('.controls');function __syncStickyTh(){if(__ctrlEl)document.documentElement.style.setProperty('--ctrl-h',Math.ceil(__ctrlEl.getBoundingClientRect().height)+'px');}if(typeof ResizeObserver!=='undefined'&&__ctrlEl)new ResizeObserver(__syncStickyTh).observe(__ctrlEl);window.addEventListener('resize',__syncStickyTh);__syncStickyTh();
+render();});
 document.getElementById('sel-reg').addEventListener('change', e=>{state.reg=e.target.value;render();});
 document.getElementById('sel-ward').addEventListener('change', e=>{state.ward=e.target.value;render();});
 document.getElementById('sel-sort').addEventListener('change', e=>{state.sort=e.target.value;render();});
