@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trang và bản đồ công khai</title>
+<style>
+  body { margin: 0; background: #fff; color: #1a1a1a; font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.25; }
+  ul { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  li { border-top: 1px solid #d9d9d9; }
+  li a { display: block; padding: .875rem 0; color: #0b57d0; overflow-wrap: anywhere; }
+  /* Dòng "Chưa có mục nào." tự ẩn khi danh sách có mục. */
+  #danh-muc:has(li) + #trong { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Trang và bản đồ công khai</h1>
+  <p>Danh mục các trang và bản đồ được chia sẻ công khai.</p>
+  <ul id="danh-muc">
+    <!-- Thêm mục mới ngay dưới dòng này, mỗi mục một dòng:
+         <li><a href="địa chỉ">Tên trang</a></li> -->
+  </ul>
+  <p id="trong">Chưa có mục nào.</p>
+</main>
+</body>
+</html>
