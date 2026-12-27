@@ -343,8 +343,11 @@ button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:activ
 .kpi .kv,.stats,.coord,.op-val,.cnt,.num,#hdr-cnt,#hdr-sum,td.num,th.num{
   font-variant-numeric:tabular-nums
 }
-.panel,.sb,.side,.sheet,#sheet,.legpop,#legpop,#hits,.aclist,.tbl-scroll,.card-scroll{
+.panel,.sb,.side,.sheet,#sheet,.legpop,#legpop,#hits,.aclist,.card-scroll{
   overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(15,27,51,.22) transparent
+}
+.tbl-scroll{
+  overflow-x:auto;overflow-y:visible;overscroll-behavior-x:contain;overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:rgba(15,27,51,.22) transparent
 }
 .panel::-webkit-scrollbar,.sb::-webkit-scrollbar,.side::-webkit-scrollbar,.sheet::-webkit-scrollbar,
 #sheet::-webkit-scrollbar,.legpop::-webkit-scrollbar,#legpop::-webkit-scrollbar,#hits::-webkit-scrollbar,
