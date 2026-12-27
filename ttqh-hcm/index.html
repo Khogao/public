@@ -277,6 +277,74 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font:400 var
   color:#0f1b33!important;font:700 var(--t-xs)/1.15 var(--font)!important;
   text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 5px #fff!important;white-space:nowrap!important;
 }
+
+/*RESP26_UW_CSS_START*/
+/* Dynamic viewport height + safe-area horizontal insets for notched phones in landscape */
+html,body,#map{height:100dvh}
+.top-bar{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right))}
+.tool-rail{right:max(10px,env(safe-area-inset-right))}
+#legend-box{left:max(10px,env(safe-area-inset-left))}
+
+/* Compact Small Mobile (iPhone SE 375x667) */
+@media (max-width:389px){
+  .ctrl-card{padding:4px 5px;gap:4px}
+  .seg button{padding:5px 6px}
+  .op-wrap input[type=range]{width:58px}
+}
+
+/* Tablet Portrait (iPad 768x1024) */
+@media (min-width:600px) and (max-width:920px){
+  .top-bar{flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+  .top-left{width:min(360px,48%)}
+  .top-mid{width:min(380px,50%);align-items:flex-end}
+  .layer-pills{width:100%;justify-content:flex-start}
+  #icard{left:auto;right:max(12px,env(safe-area-inset-right));top:116px;bottom:auto;width:min(400px,48vw);max-height:calc(100dvh - 134px);border-radius:14px}
+}
+
+/* Tablet Landscape / 13" Laptop (921px..1180px): prevent top-left / top-mid touch */
+@media (min-width:921px) and (max-width:1180px){
+  .top-left{width:min(320px,33vw)}
+  .top-mid{max-width:calc(100vw - 350px)}
+  .op-wrap input[type=range]{width:76px}
+  #icard{width:min(365px,36vw)}
+  body.icard-open .tool-rail{right:calc(min(365px,36vw) + 22px)}
+}
+
+/* Phone Landscape (844x390 etc.): single-row chrome + right side panel + horizontal tool rail */
+@media (max-height:520px) and (orientation:landscape){
+  .top-bar{flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;top:max(6px,env(safe-area-inset-top))!important}
+  .brand-row{display:none!important}
+  .mob-badge{display:inline-flex!important}
+  .top-left{width:min(290px,40vw)!important;gap:0!important}
+  .top-mid{flex-direction:row!important;align-items:center!important;max-width:56vw!important;gap:6px!important}
+  .layer-pills{display:none!important}
+  .search-in-wrap{min-height:38px!important}
+  #q{padding:6px 4px!important;font-size:14px!important}
+  .ctrl-card{min-height:38px!important;padding:3px 7px!important}
+  .seg button{min-height:32px!important;padding:4px 7px!important}
+  .op-wrap label{display:none!important}
+  .op-wrap input[type=range]{width:66px!important}
+  .tool-rail{flex-direction:row!important;bottom:max(10px,env(safe-area-inset-bottom))!important;right:max(10px,env(safe-area-inset-right))!important}
+  .tbtn{width:40px!important;height:40px!important;min-height:40px!important;padding:0!important;justify-content:center!important}
+  .tbtn span.tlbl{display:none!important}
+  #icard{left:auto!important;right:max(8px,env(safe-area-inset-right))!important;top:52px!important;bottom:8px!important;width:min(360px,48vw)!important;max-height:none!important;border-radius:12px!important}
+  body.icard-open .tool-rail{right:calc(min(360px,48vw) + 18px)!important}
+  #legend-box{top:52px!important;bottom:8px!important;max-height:none!important;width:min(320px,46vw)!important}
+  .leaflet-control-zoom a{width:36px!important;height:36px!important;line-height:34px!important}
+}
+
+/* Full HD / QHD / Ultrawide 21:9 & Super-Ultrawide 32:9 (1920px..3840px+): ergonomic floating HUD span, 100% full-bleed map */
+@media (min-width:1920px){
+  .top-bar{left:max(20px,calc((100vw - 2160px)/2));right:max(20px,calc((100vw - 2160px)/2));top:16px}
+  .top-left{width:430px}
+  .top-mid{max-width:calc(min(100vw,2160px) - 470px)}
+  #icard{right:max(20px,calc((100vw - 2160px)/2));top:124px;width:430px;max-height:calc(100dvh - 148px)}
+  .tool-rail{right:max(20px,calc((100vw - 2160px)/2));bottom:28px}
+  body.icard-open .tool-rail{right:calc(max(20px,calc((100vw - 2160px)/2)) + 448px)}
+  #legend-box{left:max(20px,calc((100vw - 2160px)/2));bottom:110px;width:370px;max-height:min(58dvh,540px)}
+  .leaflet-control-zoom{margin:0 0 22px max(20px,calc((100vw - 2160px)/2))!important}
+}
+/*RESP26_UW_CSS_END*/
 </style>
 </head>
 <body>
@@ -1184,6 +1252,21 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font:400 var
   });
   document.addEventListener('click', e => { if(!e.target.closest('.search-box')) hEl.style.display='none'; });
 })();
+
+/*RESP26_UW_JS_START*/
+(function(){
+  let _rt = null;
+  function _syncMapSize(){
+    clearTimeout(_rt);
+    _rt = setTimeout(function(){
+      try { if(typeof map !== 'undefined' && map && map.invalidateSize) map.invalidateSize({animate:false}); } catch(_){}
+      try { if(typeof syncZoomLabels === 'function') syncZoomLabels(); } catch(_){}
+    }, 160);
+  }
+  window.addEventListener('resize', _syncMapSize);
+  window.addEventListener('orientationchange', _syncMapSize);
+})();
+/*RESP26_UW_JS_END*/
 </script>
 </body>
 </html>
