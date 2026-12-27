@@ -694,7 +694,7 @@ const lgMetro = L.layerGroup();
 (D.mlines||[]).forEach(m => {
   const isRail = m.id === 'TTLT' || /Bắc.?Nam|Long Thành/i.test(m.n||'');
   const lineCol = m.c || (isRail ? '#0f766e' : '#2563eb');
-  m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {color: lineCol, weight: isRail?3.4:2.8, opacity: 0.95, lineCap:'round', lineJoin:'round', dashArray: isRail?'8 5':null}).on('click', e => {
+  m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {color: lineCol, weight: isRail?3.4:2.8, opacity: 0.95, lineCap:'round', lineJoin:'round', dashArray: isRail?'10 5':(m.id==='LRT11'?'6 4':null)}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard(`${m.id} · QĐ 1125`, lineCol, `<h4>${m.n}</h4>Chiều dài tuyến: <b>~${m.km} km</b>`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgMetro));
