@@ -689,12 +689,12 @@ const lgRoads = L.layerGroup();
 });
 
 // 4. Metro 29 lines + Clean Deduplicated Stations & Depots (Cartographic Atelier Z-Order)
-[['pMetroCase',430],['pMetroLine',440],['pMetroSta',450]].forEach(([nm,z]) => { if(!map.getPane(nm)){ const pn=map.createPane(nm); pn.style.zIndex=z; } });
+const lgMetroCase = window.lgMetroCase = L.layerGroup();
 const lgMetro = L.layerGroup();
 (D.mlines||[]).forEach(m => {
   const isRail = m.id === 'TTLT' || /Bắc.?Nam|Long Thành/i.test(m.n||'');
   const lineCol = m.c || (isRail ? '#0f766e' : '#2563eb');
-  m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {pane:'pMetroLine', color: lineCol, weight: isRail?3.4:2.8, opacity: 0.95, lineCap:'round', lineJoin:'round', dashArray: isRail?'8 5':null}).on('click', e => {
+  m.g.forEach(ln => L.polyline(ln.map(c => [c[1], c[0]]), {color: lineCol, weight: isRail?3.4:2.8, opacity: 0.95, lineCap:'round', lineJoin:'round', dashArray: isRail?'8 5':null}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard(`${m.id} · QĐ 1125`, lineCol, `<h4>${m.n}</h4>Chiều dài tuyến: <b>~${m.km} km</b>`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgMetro));
@@ -709,7 +709,7 @@ const lgSta = L.layerGroup();
 const staZoomNodes = [];
 (D.msta||[]).forEach(s => {
   const sc = s.c || '#1e3a8a';
-  const mk = L.circleMarker([s.y, s.x], {pane:'pMetroSta', radius: 3.4, color: sc, weight:1.8, fillColor:'#ffffff', fillOpacity:0.98}).on('click', e => {
+  const mk = L.circleMarker([s.y, s.x], {radius: 3.4, color: sc, weight:1.8, fillColor:'#ffffff', fillOpacity:0.98}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard(s.id, sc, `<h4>${s.n}</h4>Nhà ga Đường sắt đô thị TP.HCM`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgSta);
@@ -717,7 +717,7 @@ const staZoomNodes = [];
   searchIdx.push({k: norm(s.n+' '+s.id+' ga metro'), lbl: s.n+' ('+s.id+')', sub: 'Nhà ga ĐSĐT', lat: s.y, lon: s.x, z: 16});
 });
 (D.mdep||[]).forEach(d => {
-  L.circleMarker([d.y, d.x], {pane:'pMetroSta', radius: 4.6, color:'#ffffff', weight:1.8, fillColor:'#334155', fillOpacity:0.95}).on('click', e => {
+  L.circleMarker([d.y, d.x], {radius: 4.6, color:'#ffffff', weight:1.8, fillColor:'#334155', fillOpacity:0.95}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard('Depot ĐSĐT', '#334155', `<h4>${d.n||'Depot Metro'}</h4>Khu kỹ thuật & Depot ĐSĐT TP.HCM`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgSta);
@@ -771,7 +771,7 @@ LOTS.forEach(l => {
 });
 
 // Layer Controls & 2-Period Auto-Sync setPlan()
-function keepTop(){ [lgWards, lgRoads, lgMetro, lgCadSta, lgSta, lgTod, typeof lgTodTT!=='undefined'?lgTodTT:null, lgCore].filter(Boolean).forEach(g => { if(map.hasLayer(g)) g.eachLayer(l => l.bringToFront && l.bringToFront()); }); }
+function keepTop(){ [lgWards, lgCore, lgRoads, lgTod, typeof lgTodTT!=='undefined'?lgTodTT:null, typeof window._lgTod26App!=='undefined'?window._lgTod26App:null, typeof window._lgTod26M1!=='undefined'?window._lgTod26M1:null, lgMetroCase, lgMetro, lgSta, typeof window._lgTod26Hub!=='undefined'?window._lgTod26Hub:null, typeof window._lgNq171!=='undefined'?window._lgNq171:null].filter(Boolean).forEach(g => { if(map.hasLayer(g) || (typeof lgMetroAll!=='undefined' && map.hasLayer(lgMetroAll) && (g===lgMetroCase||g===lgMetro||g===lgSta))) g.eachLayer(l => l.bringToFront && l.bringToFront()); }); }
 const chkMap = {};
 function addChk(cid, lbl, sw, grp, on=true, cls='', key=''){
   const el = document.createElement('label'); el.className = 'chk';
@@ -792,7 +792,7 @@ D.groups.forEach(([gid, gn, gc]) => {
 });
 addChk('g-inf', 'Ranh Phường / Xã (QĐ 7308)', 'background:none;border:1.5px dashed #334155', lgWards, true, 'box', 'wards');
 addChk('g-inf', 'Giao thông đường bộ & Cầu (QĐ 7308)', 'background:#475569', lgRoads, false, '', 'roads');
-const lgMetroAll = L.layerGroup([lgMetro, lgSta]);
+const lgMetroAll = L.layerGroup([lgMetroCase, lgMetro, lgSta]);
 addChk('g-inf', 'Mạng lưới Metro, Nhà ga & Hub ngầm', 'background:#2563eb', lgMetroAll, true, '', 'metro');
 lgMetroAll.addTo(map);
 addChk('g-inf', 'Vùng TOD & Quỹ đất dự trữ TOD', 'background:#d97706', lgTod, true, 'box', 'tod');
@@ -1060,9 +1060,9 @@ qEl.addEventListener('input', () => {
   // -------------------------------------------------------------------------
   // 1. LATEST TOD BOUNDARIES (8 APPROVED + 8 METRO 1 CLUSTERS + 3 UNDERGROUND HUBS)
   // -------------------------------------------------------------------------
-  const lgTod26App = L.layerGroup().addTo(map);
-  const lgTod26M1  = L.layerGroup();
-  const lgTod26Hub = L.layerGroup().addTo(map);
+  const lgTod26App = window._lgTod26App = L.layerGroup().addTo(map);
+  const lgTod26M1  = window._lgTod26M1 = L.layerGroup();
+  const lgTod26Hub = window._lgTod26Hub = L.layerGroup().addTo(map);
   const lgNq171    = L.layerGroup().addTo(map);
   let pulseLayer   = null;
 
@@ -1137,7 +1137,7 @@ qEl.addEventListener('input', () => {
   // 3 Underground Hubs (Ben Thanh, Tan Son Nhat, Thu Thiem)
   UP26.underground_hubs.forEach(h => {
     const m = L.circleMarker([h.lat, h.lon], {
-      pane: 'pMetroSta', radius: 7.5, color: '#d4a64a', weight: 2.6, fillColor: '#0f1b33', fillOpacity: 0.98
+      radius: 7.5, color: '#d4a64a', weight: 2.6, fillColor: '#0f1b33', fillOpacity: 0.98
     }).addTo(lgTod26Hub);
     m.bindTooltip(`<b>⬇ ${esc(h.name)}</b>`, {direction:'top', offset:[0,-6]});
     m.on('click', e => {
@@ -1973,18 +1973,15 @@ qEl.addEventListener('input', () => {
     if(!document.querySelector('.leaflet-control-scale')){
       L.control.scale({metric:true, imperial:false, position:'bottomright'}).addTo(map);
     }
-    if(!map.getPane('pMetroCase')){
-      const pn = map.createPane('pMetroCase'); pn.style.zIndex = 430;
-    }
     if(typeof lgMetro !== 'undefined' && lgMetro && !lgMetro._cartoCased){
       lgMetro._cartoCased = true;
       const cases = [];
       lgMetro.eachLayer(l => {
         if(l instanceof L.Polyline && typeof l.getLatLngs === 'function'){
-          cases.push(L.polyline(l.getLatLngs(), {pane:'pMetroCase', color:'rgba(10,18,32,.85)', weight:5.2, opacity:.85, interactive:false}));
+          cases.push(L.polyline(l.getLatLngs(), {color:'rgba(10,18,32,.85)', weight:5.2, opacity:.85, interactive:false}));
         }
       });
-      cases.forEach(c => c.addTo(lgMetro));
+      cases.forEach(c => c.addTo(lgMetroCase)); if(typeof keepTop==='function') keepTop();
       const syncCasing = () => {
         const isSat = document.querySelector('#bm-seg .sbtn.act')?.dataset.bm === 'sat';
         document.getElementById('map')?.classList.toggle('bm-sat', !!isSat);

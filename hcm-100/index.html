@@ -865,7 +865,6 @@ if(hm){ initZoom = Math.round(parseFloat(hm[1])); initCenter = [parseFloat(hm[2]
 const map = L.map('map', {center: initCenter, zoom: initZoom, preferCanvas: true, zoomControl: false});
 L.control.zoom({position: 'bottomright'}).addTo(map);
 L.control.scale({metric: true, imperial: false, position: 'bottomright'}).addTo(map);
-[['pMetroCase',430],['pMetro',435],['pSta',445]].forEach(([nm,z]) => { const pn = map.createPane(nm); pn.style.zIndex = z; });
 function syncCoordHud(lat, lng){
   const el = document.getElementById('hud-ll');
   if(el) el.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
@@ -1289,8 +1288,8 @@ const lgMetro = L.layerGroup();
 const _mCases = [], _mCores = [];
 D.mlines.forEach(m => m.g.forEach(ln => {
   const pts = ln.map(c => [c[1], c[0]]);
-  const cs = L.polyline(pts, {pane:'pMetroCase', color:'rgba(10,18,32,.85)', weight:5.2, opacity:0.88, interactive:false}).addTo(lgMetro);
-  const pl = L.polyline(pts, {pane:'pMetro', color: m.c||'#2563eb', weight: 3, opacity: 0.94}).on('click', e => {
+  const cs = L.polyline(pts, {color:'rgba(10,18,32,.85)', weight:5.2, opacity:0.88, interactive:false}).addTo(lgMetro);
+  const pl = L.polyline(pts, {color: m.c||'#2563eb', weight: 3, opacity: 0.94}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard(m.id, m.c||'#2563eb', `<h4>${escHtml(m.n)}</h4><div class="ic-meta">Chiều dài tuyến: <b class="num" style="color:var(--ink)">~${m.km} km</b></div>`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgMetro);
@@ -1309,7 +1308,7 @@ syncCartoMetro();
 
 const lgSta = L.layerGroup();
 D.msta.forEach(s => {
-  L.circleMarker([s.y, s.x], {pane:'pSta', radius: 3.5, color:'#fff', weight:1.2, fillColor: s.c||'#0f172a', fillOpacity:0.95}).on('click', e => {
+  L.circleMarker([s.y, s.x], {radius: 3.5, color:'#fff', weight:1.2, fillColor: s.c||'#0f172a', fillOpacity:0.95}).on('click', e => {
     if(measureMode) return; L.DomEvent.stopPropagation(e);
     showCard(s.id, s.c||'#0f172a', `<h4>${escHtml(s.n)}</h4><div class="ic-meta">Nhà ga Đường sắt đô thị TP.HCM</div>`, e.latlng.lat, e.latlng.lng);
   }).addTo(lgSta);
