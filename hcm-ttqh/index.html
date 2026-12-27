@@ -1051,7 +1051,7 @@ button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:activ
         : '');
 
     const p171Html = ward171.length
-      ? `<div class="callout p171"><b>✓ Nghị quyết 171/2024/QH15:</b> Địa bàn <b>${esc(w.t)}</b> có <b>${ward171.length} dự án</b> đã phê duyệt${n171 ? ` · Gần nhất: <b>${esc(n171.proj.n)}</b> (~${n171.distM>=1000?(n171.distM/1000).toFixed(2)+' km':Math.round(n171.distM)+' m'})` : ''}.</div>`
+      ? `<div class="callout p171"><b>✓ Nghị quyết 171/2024/QH15:</b> Địa bàn <b>${esc((w.l && !w.t.startsWith(w.l+' ')) ? `${w.l} ${w.t}` : w.t)}</b> có <b>${ward171.length} dự án</b> đã phê duyệt${n171 ? ` · Gần nhất: <b>${esc(n171.proj.n)}</b> (~${n171.distM>=1000?(n171.distM/1000).toFixed(2)+' km':Math.round(n171.distM)+' m'})` : ''}.</div>`
       : (n171 ? `<div class="callout p171"><b>NQ 171 gần nhất:</b> ${esc(n171.proj.n)} (${esc(n171.proj.ward)}, cách ~${(n171.distM/1000).toFixed(2)} km).</div>` : '');
 
     const gid = c100 ? c100[2] : 'dt';

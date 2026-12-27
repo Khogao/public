@@ -489,7 +489,8 @@ function inRing(x, y, r){
 const wardBoxes = (D.wards||[]).map(w => {
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   w.g.forEach(p => p[0].forEach(c => {if(c[0]<x0)x0=c[0];if(c[0]>x1)x1=c[0];if(c[1]<y0)y0=c[1];if(c[1]>y1)y1=c[1];}));
-  searchIdx.push({k: norm(w.t+' '+w.s), lbl: w.t, sub: (w.a?fN(w.a,2)+' km²':'')+(w.d?' · '+fN(w.d,0)+' dân':''), lat: w.y, lon: w.x, z: 14});
+  const wf = (w.l && !w.t.startsWith(w.l+' ')) ? `${w.l} ${w.t}` : w.t;
+  searchIdx.push({k: norm(wf+' '+w.s), lbl: wf, sub: (w.a?fN(w.a,2)+' km²':'')+(w.d?' · '+fN(w.d,0)+' dân':''), lat: w.y, lon: w.x, z: 14});
   return {w, x0, y0, x1, y1};
 });
 function findWard(lon, lat){
@@ -632,7 +633,8 @@ function inspectPoint(lat, lng, extraLotHtml=''){
       : '<span class="diff-same">✓ Giữ nguyên</span>';
   }
   const gmaps = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
-  const titleTxt = w ? w.t : 'Vị trí tra cứu';
+  const wFull = w ? ((w.l && !w.t.startsWith(w.l+' ')) ? `${w.l} ${w.t}` : w.t) : '';
+  const titleTxt = wFull || 'Vị trí tra cứu';
   let h = `<h4>${titleTxt}${diffBadge}</h4>`;
   if(w && w.s) h += `<div style="color:var(--mut);font-size:11px;margin-top:-3px;margin-bottom:5px">Sáp nhập: ${w.s}</div>`;
   h += `<div class="cmp">`;
@@ -650,7 +652,7 @@ function inspectPoint(lat, lng, extraLotHtml=''){
   }
   if(!D.pub && r100 && r100.cadInfo) h += `<div style="color:var(--mut);font-size:11px;margin-top:5px">Layer: ${r100.cadInfo}</div>`;
   h += `<div style="color:var(--mut);font-size:11px;margin-top:4px">WGS84: ${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`;
-  const pinLbl = (w ? w.t : '') + (c100 ? ' · ' + c100[1] : '');
+  const pinLbl = wFull + (c100 ? ' · ' + c100[1] : '');
   h += `<div class="ic-acts"><a class="pri" href="${gmaps}" target="_blank" rel="noopener noreferrer">↗ Google Maps</a><button type="button" onclick="savePin(${lat.toFixed(6)},${lng.toFixed(6)},'${pinLbl.replace(/'/g,"")}')">★ Ghim lưu</button><button type="button" onclick="navigator.clipboard.writeText('${lat.toFixed(6)}, ${lng.toFixed(6)}')">📋 Tọa độ</button></div>`;
   showCard(c100 ? `${c100[0]} · Tra cứu 2 thời kỳ` : 'Tra cứu vị trí', c100 ? c100[3] : '#0f172a', h, lat, lng);
 }

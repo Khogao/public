@@ -971,7 +971,8 @@ function inRing(x, y, r){
 const wardBoxes = D.wards.map(w => {
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   w.g.forEach(p => p[0].forEach(c => {if(c[0]<x0)x0=c[0];if(c[0]>x1)x1=c[0];if(c[1]<y0)y0=c[1];if(c[1]>y1)y1=c[1];}));
-  searchIdx.push({k: norm(w.t+' '+w.s), lbl: w.t, sub: (w.a?fN(w.a,2)+' km²':'')+(w.d?' · '+fN(w.d,0)+' dân':''), lat: w.y, lon: w.x, z: 14});
+  const wf = (w.l && !w.t.startsWith(w.l+' ')) ? `${w.l} ${w.t}` : w.t;
+  searchIdx.push({k: norm(wf+' '+w.s), lbl: wf, sub: (w.a?fN(w.a,2)+' km²':'')+(w.d?' · '+fN(w.d,0)+' dân':''), lat: w.y, lon: w.x, z: 14});
   return {w, x0, y0, x1, y1};
 });
 function findWard(lon, lat){
@@ -1150,7 +1151,8 @@ function inspectPoint(lat, lng, extraLotHtml=''){
       : '<span class="diff-same">Giữ nguyên</span>';
   }
   const gmaps = `https://www.google.com/maps?q=${lat.toFixed(6)},${lng.toFixed(6)}`;
-  const titleTxt = w ? w.t : 'Vị trí tra cứu';
+  const wFull = w ? ((w.l && !w.t.startsWith(w.l+' ')) ? `${w.l} ${w.t}` : w.t) : '';
+  const titleTxt = wFull || 'Vị trí tra cứu';
   let h = `<h4><span>${escHtml(titleTxt)}</span>${diffBadge}</h4>`;
   if(w && w.s) h += `<div style="color:var(--mut);font-size:11px;margin-bottom:6px">Sáp nhập: ${escHtml(w.s)}</div>`;
   h += `<div class="cmp">`;
@@ -1163,7 +1165,7 @@ function inspectPoint(lat, lng, extraLotHtml=''){
   if(ns) h += `<div class="near"><svg class="ico" style="color:var(--bronze)" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8M8 19l-2 3M16 19l2 3"/><circle cx="8.5" cy="15" r="1"/><circle cx="15.5" cy="15" r="1"/></svg><span>Ga gần nhất: <b>${escHtml(ns.s.n)}${ns.s.id ? ' ('+escHtml(ns.s.id)+')' : ''}</b> · cách <b class="num">${ns.d>=1000 ? fN(ns.d/1000,2)+' km' : fN(ns.d,0)+' m'}</b></span></div>`;
   if(!D.pub && r100 && r100.cadInfo) h += `<div class="ic-meta">Layer CAD: ${escHtml(r100.cadInfo)}</div>`;
   h += `<div class="ic-meta num">WGS84: ${lat.toFixed(5)}, ${lng.toFixed(5)}</div>`;
-  window._lastPinLbl = (w ? w.t : '') + (c100 ? ' · ' + c100[1] : '');
+  window._lastPinLbl = wFull + (c100 ? ' · ' + c100[1] : '');
   h += `<div class="ic-acts">`
     + `<a class="pri" href="${gmaps}" target="_blank" rel="noopener"><svg class="ico" style="width:13px;height:13px" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Google Maps</a>`
     + `<button type="button" onclick="savePin(${lat.toFixed(6)},${lng.toFixed(6)},window._lastPinLbl)"><svg class="ico" style="width:13px;height:13px" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>Ghim lưu</button>`
