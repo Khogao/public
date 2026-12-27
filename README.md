@@ -4,19 +4,22 @@ Danh mục các trang và bản đồ quy hoạch được chia sẻ công khai.
 
 Xem tại: https://khogao.github.io/public/
 
-## Danh mục (6 trang đang phát hành)
+## Danh mục (7 trang đang phát hành)
 
-### Quy hoạch toàn TP.HCM (QĐ 7308 · QĐ 1125)
-- [Tra cứu Thông tin Quy hoạch TP.HCM 2026 (Kiểu TTQH)](https://khogao.github.io/public/ttqh-hcm/) — `ttqh-hcm/`
-- [Bản đồ Quy hoạch TP.HCM 100 năm & 2040–2060 — Pro Studio](https://khogao.github.io/public/qh-tphcm-pro/) — `qh-tphcm-pro/`
-- [Danh mục Tổng hợp 350 Dự án Nghị quyết 171 TP.HCM](https://khogao.github.io/public/nq171-danh-muc.html) — `nq171-danh-muc.html`
+### Toàn TP.HCM
+- [TTQH TP.HCM](https://khogao.github.io/public/hcm-ttqh/) — `hcm-ttqh/`
+- [TP.HCM 100 năm](https://khogao.github.io/public/hcm-100/) — `hcm-100/`
+- [Bản đồ NQ 171](https://khogao.github.io/public/nq171-map/) — `nq171-map/`
+- [Danh mục NQ 171](https://khogao.github.io/public/nq171-list/) — `nq171-list/`
 
-### Khu Đô thị Mới Thủ Thiêm
-- [Bản đồ Quy hoạch Thủ Thiêm — Phân khu 1/2000 & QĐ 7308](https://khogao.github.io/public/thu-thiem/) — `thu-thiem/`
-- [Bản đồ Quy hoạch Thủ Thiêm — QH100 Pro Studio](https://khogao.github.io/public/qh100-pro/) — `qh100-pro/`
+### Thủ Thiêm
+- [Thủ Thiêm 1/2000](https://khogao.github.io/public/thu-thiem/) — `thu-thiem/`
+- [Thủ Thiêm 100 năm](https://khogao.github.io/public/thu-thiem-100/) — `thu-thiem-100/`
 
-### Mạng lưới Metro & TOD
-- [Bản đồ Mạng lưới Metro & TOD TP.HCM — QHC 2026 Pro Studio](https://khogao.github.io/public/metro-tod-qhc2026-pro/) — `metro-tod-qhc2026-pro/`
+### Metro và TOD
+- [Metro-TOD TP.HCM](https://khogao.github.io/public/metro-tod/) — `metro-tod/`
+
+Địa chỉ cũ (`ttqh-hcm/`, `qh-tphcm-pro/`, `qh100-pro/`, `metro-tod-qhc2026-pro/`, `nq171-danh-muc.html`) tự chuyển sang địa chỉ mới.
 
 ## Điều kiện bắt buộc trước khi xuất bản
 
