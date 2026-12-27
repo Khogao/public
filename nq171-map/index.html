@@ -387,7 +387,7 @@ const map = L.map('map', {center:[10.785, 106.71], zoom:12, zoomControl:false, p
 L.control.zoom({position:'bottomright'}).addTo(map);
 L.control.scale({metric:true, imperial:false, position:'bottomright'}).addTo(map);
 
-[['pSdd',405],['pWards',410],['pTod',420],['pMetroCase',430],['pMetro',435],['pProx',440],['pSta',445],['pBound',450],['pProj',455]].forEach(([nm,z]) => {
+[['pSdd',390],['pWards',410],['pTod',420],['pMetroCase',430],['pMetro',435],['pProx',440],['pSta',445],['pBound',450],['pProj',455]].forEach(([nm,z]) => {
   const pn = map.createPane(nm); pn.style.zIndex = z;
 });
 const sddRenderer = L.canvas({padding:.5, pane:'pSdd'});
