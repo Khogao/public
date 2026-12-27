@@ -6,22 +6,28 @@
 <title>Trang và bản đồ công khai</title>
 <style>
   body { margin: 0; background: #fff; color: #1a1a1a; font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
   h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.25; }
-  ul { margin: 1.5rem 0 0; padding: 0; list-style: none; }
+  h2 { margin: 1.75rem 0 .4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
+  ul { margin: 0; padding: 0; list-style: none; }
   li { border-top: 1px solid #d9d9d9; }
-  li a { display: block; padding: .875rem 0; color: #0b57d0; overflow-wrap: anywhere; }
-  /* Dòng "Chưa có mục nào." tự ẩn khi danh sách có mục. */
+  li a { display: block; padding: .875rem 0; color: #0b57d0; text-decoration: none; overflow-wrap: anywhere; }
+  li a:hover { text-decoration: underline; }
+  li small { display: block; font-size: .875rem; color: #475569; margin-top: .15rem; }
   #danh-muc:has(li) + #trong { display: none; }
 </style>
 </head>
 <body>
 <main>
   <h1>Trang và bản đồ công khai</h1>
-  <p>Danh mục các trang và bản đồ được chia sẻ công khai.</p>
+  <p>Danh mục các trang và bản đồ quy hoạch TP.HCM &amp; Thủ Thiêm được chia sẻ công khai.</p>
   <ul id="danh-muc">
-    <!-- Thêm mục mới ngay dưới dòng này, mỗi mục một dòng:
-         <li><a href="địa chỉ">Tên trang</a></li> -->
+    <li><a href="ttqh-hcm/">Tra cứu Thông tin Quy hoạch TP.HCM 2026 (Kiểu TTQH)<small>Độ mờ 0–100% trên vệ tinh · QĐ 7308 ↔ QĐ 1125 · Sổ hồng (X,Y) · 8 vùng TOD · 350 DA NQ 171</small></a></li>
+    <li><a href="qh-tphcm-pro/">Bản đồ Quy hoạch TP.HCM 100 năm &amp; 2040–2060 — Pro Studio<small>Đồng đều 168 phường/xã toàn TP.HCM · QĐ 7308 · QĐ 1125 · 350 DA NQ 171 · TOD 2026</small></a></li>
+    <li><a href="nq171-danh-muc.html">Danh mục Tổng hợp 350 Dự án Nghị quyết 171 TP.HCM (2025–2026)<small>Bảng lọc theo 6 đợt NQ HĐND (NQ 151, 125, 10, 512, 453, 424), phường/xã mới &amp; chủ đầu tư</small></a></li>
+    <li><a href="thu-thiem/">Bản đồ Quy hoạch Thủ Thiêm — Phân khu 1/2000 &amp; Tầm nhìn 100 năm<small>234 lô đất chi tiết, Khu lõi VIFC, Đấu giá 2026 &amp; vùng TOD Ga Thủ Thiêm</small></a></li>
+    <li><a href="qh100-pro/">Bản đồ Quy hoạch Thủ Thiêm — QH100 Pro Studio<small>Phủ nền vệ tinh QĐ 7308 &amp; QĐ 1125, ranh TOD và 32 dự án NQ 171 lân cận</small></a></li>
+    <li><a href="metro-tod-qhc2026-pro/">Bản đồ Mạng lưới Metro &amp; TOD TP.HCM — QHC 2026 Pro Studio<small>29 tuyến ĐSĐT (QĐ 1125 &amp; QĐ 7308), 353 nhà ga, 16 depot và hành lang TOD</small></a></li>
   </ul>
   <p id="trong">Chưa có mục nào.</p>
 </main>
