@@ -265,6 +265,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   .mfab{display:inline-flex}
   body.panel-open .mfab{display:none!important}
   .legend{display:none!important}
+  .map-ctl{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% - 24px);scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;padding-bottom:2px}
+  .map-ctl::-webkit-scrollbar{display:none}
+  .lbtn{flex:none;white-space:nowrap}
   .leaflet-bottom.leaflet-right{top:54px;bottom:auto}
 }
 @media (max-width:1024px) and (max-height:520px) and (orientation:landscape){
@@ -420,6 +423,7 @@ async function toggleQh(key){
     btn100.classList.toggle('on', activeQh === 'qh100');
     btn40.classList.toggle('on', activeQh === 'qh40');
     opaPill.classList.toggle('show', !!activeQh);
+    renderLegend();
   };
   if(activeQh === key){
     if(qhLayers[key] && map.hasLayer(qhLayers[key])) map.removeLayer(qhLayers[key]);
@@ -708,14 +712,22 @@ function refreshMarkers(autoFrame=false){
 
 function renderLegend(){
   const el = document.getElementById('legend');
+  let html = '';
   if(curMode === 'tier'){
-    el.innerHTML = Object.values(TIER_META).map(m => `<span class="leg-i"><i class="dot" style="background:${m.c}"></i>${m.lbl}</span>`).join('') +
-      `<span class="leg-i"><i class="dot" style="background:#dc2626;border:1.5px dashed #991b1b;border-radius:2px"></i>Ranh TOD</span>`;
+    html = Object.values(TIER_META).map(m => `<span class="leg-i"><i class="dot" style="background:${m.c}"></i>${m.lbl}</span>`).join('') +
+      `<span class="leg-i"><i class="dot" style="background:#be123c;border:1.5px dashed #7f1d1d;border-radius:2px"></i>Ranh TOD</span>`;
   } else if(curMode === 'wave'){
-    el.innerHTML = [['151','NQ 151 (T12/26)'],['125','NQ 125 (T10/26)'],['10','NQ 10 (T2/26)'],['512','Đợt 2025']].map(([k,l]) => `<span class="leg-i"><i class="dot" style="background:${WAVE_META[k].c}"></i>${l}</span>`).join('');
+    html = [['151','NQ 151 (T12/26)'],['125','NQ 125 (T10/26)'],['10','NQ 10 (T2/26)'],['512','Đợt 2025']].map(([k,l]) => `<span class="leg-i"><i class="dot" style="background:${WAVE_META[k].c}"></i>${l}</span>`).join('');
   } else {
-    el.innerHTML = [['#991b1b','≥ 20 ha'],['#d97706','10–20 ha'],['#0f766e','3–10 ha'],['#2563eb','< 3 ha']].map(([c,l]) => `<span class="leg-i"><i class="dot" style="background:${c}"></i>${l}</span>`).join('');
+    html = [['#991b1b','≥ 20 ha'],['#d97706','10–20 ha'],['#0f766e','3–10 ha'],['#2563eb','< 3 ha']].map(([c,l]) => `<span class="leg-i"><i class="dot" style="background:${c}"></i>${l}</span>`).join('');
   }
+  if(activeQh){
+    const qhLbl = activeQh === 'qh100' ? 'QH 100 năm:' : 'QHC 2040–2060:';
+    html += `<div style="flex-basis:100%;height:1px;background:var(--bd);margin:2px 0"></div>` +
+      `<span class="leg-i" style="color:var(--gold-ink)">${qhLbl}</span>` +
+      [['#c8234a','Trung tâm ĐT'],['#e06d24','Hỗn hợp'],['#e5a922','Đất ở'],['#43a05d','Cây xanh'],['#8b5cf6','Công nghiệp'],['#38bdf8','Mặt nước']].map(([c,l]) => `<span class="leg-i"><i class="dot" style="background:${c};border-radius:2px"></i>${l}</span>`).join('');
+  }
+  el.innerHTML = html;
 }
 
 // Hover Tooltip (Desktop mouse only — never sticks on touch)
