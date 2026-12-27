@@ -434,6 +434,9 @@ button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:activ
 }
 /*CART26_SYM_END*/
 </style>
+<link rel="preconnect" href="https://mt0.google.com" crossorigin>
+<link rel="preconnect" href="https://mt1.google.com" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 </head>
 <body>
 <div id="map"></div>
@@ -745,15 +748,15 @@ button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:activ
   const basemaps = [
     {
       name: 'Vệ tinh Google',
-      layer: L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '© Google' })
+      layer: L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}', { subdomains: '0123', maxNativeZoom: 20, maxZoom: 21, keepBuffer: 4, updateWhenIdle: false, attribution: '© Google Satellite' })
     },
     {
       name: 'Đường phố Google',
-      layer: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 20, attribution: '© Google' })
+      layer: L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}', { subdomains: '0123', maxNativeZoom: 20, maxZoom: 21, keepBuffer: 4, updateWhenIdle: false, attribution: '© Google Maps' })
     },
     {
       name: 'Nền sáng TTQH',
-      layer: L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', { maxZoom: 19, attribution: '© Google Maps' })
+      layer: L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxNativeZoom: 19, maxZoom: 21, keepBuffer: 4, updateWhenIdle: false, crossOrigin: true, attribution: '© OpenStreetMap contributors' })
     }
   ];
   let bmIdx = 0;

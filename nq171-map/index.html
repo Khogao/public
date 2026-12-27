@@ -286,6 +286,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   .grab,.mclose,.mfab,.legend{display:none!important}
 }
 </style>
+<link rel="preconnect" href="https://mt0.google.com" crossorigin>
+<link rel="preconnect" href="https://mt1.google.com" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 </head>
 <body>
 <div class="app">
@@ -488,9 +491,9 @@ document.getElementById('qh-opa').addEventListener('input', e => {
 });
 
 // Keyless basemaps (zero CARTO API key watermark!)
-const bmLight = L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {attribution:'&copy; Google Maps', maxZoom:20});
-const bmSat   = L.tileLayer('https://mt1.google.com/vt/lyrs=y&x={x}&y={y}&z={z}', {attribution:'&copy; Google Satellite', maxZoom:20});
-const bmOsm   = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {attribution:'&copy; OpenStreetMap', maxZoom:19});
+const bmLight = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}', {subdomains:'0123', maxNativeZoom:20, maxZoom:21, keepBuffer:4, updateWhenIdle:false, attribution:'&copy; Google Maps'});
+const bmSat   = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}', {subdomains:'0123', maxNativeZoom:20, maxZoom:21, keepBuffer:4, updateWhenIdle:false, attribution:'&copy; Google Satellite'});
+const bmOsm   = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxNativeZoom:19, maxZoom:21, keepBuffer:4, updateWhenIdle:false, crossOrigin:true, attribution:'&copy; OpenStreetMap contributors'});
 const bmCad   = L.layerGroup();
 const BASEMAPS = [
   {id:'light', cls:'bm-light', lbl:'Nền: Bản đồ sáng', lyr:bmLight},

@@ -333,6 +333,9 @@
 .ldr-bar i{display:block;height:100%;width:12%;background:linear-gradient(90deg,#c59d45,#f3cf7a);border-radius:99px;transition:width .18s ease-out}
 #toast-4g{position:fixed;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:9998;background:rgba(15,27,51,.95);color:#f3cf7a;border:1px solid rgba(197,157,69,.55);border-radius:99px;padding:7px 14px;font:600 12px 'Be Vietnam Pro',system-ui,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.3);display:none;white-space:nowrap}
 </style>
+<link rel="preconnect" href="https://mt0.google.com" crossorigin>
+<link rel="preconnect" href="https://mt1.google.com" crossorigin>
+<link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin>
 </head>
 <body>
 <div id="ldr-4g"><div class="ldr-box"><div class="ldr-t">Đang tải bản đồ tối ưu 4G</div><div class="ldr-s" id="ldr-4g-s">Kết nối dữ liệu nén...</div><div class="ldr-bar"><i id="ldr-4g-b"></i></div></div></div><div id="toast-4g"></div>
@@ -428,9 +431,9 @@ map.on('moveend', () => {
   history.replaceState(null, '', `#${map.getZoom()}/${c.lat.toFixed(5)}/${c.lng.toFixed(5)}`);
 });
 
-const lSat  = L.tileLayer('https://mt{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}', {subdomains:'0123', maxZoom:20, attribution:'Google Satellite'});
-const lRoad = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {subdomains:'0123', maxZoom:20, attribution:'Google Maps'});
-const lOsm  = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:19, attribution:'© OpenStreetMap'});
+const lSat  = L.tileLayer('https://mt{s}.google.com/vt/lyrs=y&hl=vi&x={x}&y={y}&z={z}', {subdomains:'0123', maxNativeZoom:20, maxZoom:21, keepBuffer:4, updateWhenIdle:false, attribution:'© Google Satellite'});
+const lRoad = L.tileLayer('https://mt{s}.google.com/vt/lyrs=m&hl=vi&x={x}&y={y}&z={z}', {subdomains:'0123', maxNativeZoom:20, maxZoom:21, keepBuffer:4, updateWhenIdle:false, attribution:'© Google Maps'});
+const lOsm  = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxNativeZoom:19, maxZoom:21, keepBuffer:4, updateWhenIdle:false, crossOrigin:true, attribution:'© OpenStreetMap contributors'});
 const lNenFull = L.imageOverlay('./assets/nen_hcm_qh32_3857.jpg', [[10.197334, 105.942997], [11.679609, 108.057753]], {opacity: 0.90, interactive: false, zIndex: 120});
 const lNenCore = L.imageOverlay('./assets/nen_hcm_qh32_core_3857.jpg', [[10.58, 106.48], [10.96, 106.94]], {opacity: 0.90, interactive: false, zIndex: 121});
 const lNen = L.layerGroup([lNenFull, lNenCore]);
