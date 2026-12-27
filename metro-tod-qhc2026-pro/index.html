@@ -932,16 +932,12 @@ function setPlan(p){
   if(map.hasLayer(plan40Root)) map.removeLayer(plan40Root);
   if(p === '100'){
     plan100Root.addTo(map);
-    setLayerState(lgRoads,  chkMap.roads,  true);
-    setLayerState(lgMetro,  chkMap.metro,  !!CFG.keepMetroIn100);
-    setLayerState(lgCadSta, chkMap.cadsta, false);
-    setLayerState(lgSta,    chkMap.sta,    false);
+    setLayerState(lgRoads,    chkMap.roads, true);
+    setLayerState(lgMetroAll, chkMap.metro, !!CFG.keepMetroIn100);
   } else if(p === '2040'){
     plan40Root.addTo(map);
-    setLayerState(lgRoads,  chkMap.roads,  false);
-    setLayerState(lgMetro,  chkMap.metro,  true);
-    setLayerState(lgCadSta, chkMap.cadsta, (D.cad_sta||[]).length > 0);
-    setLayerState(lgSta,    chkMap.sta,    !(D.cad_sta||[]).length);
+    setLayerState(lgRoads,    chkMap.roads, false);
+    setLayerState(lgMetroAll, chkMap.metro, true);
   }
   document.querySelectorAll('#plan-seg button').forEach(b => b.classList.toggle('act', b.dataset.pl === p));
   keepTop();
@@ -1555,7 +1551,7 @@ qEl.addEventListener('input', () => {
   // 5. ADD LAYER CHECKBOXES FOR TOD 2026 + NQ 171 + POLICY BUTTON IN LAYER LIST
   // -------------------------------------------------------------------------
   const gInf = document.getElementById('g-inf');
-  if(gInf && !document.getElementById('chk-tod26-app')){
+  if(gInf && !document.getElementById('chk-nq171-26')){
     if(typeof chkMap!=='undefined'){
       if(chkMap.tod){ chkMap.tod.addEventListener('change', e => { const v=e.target.checked; if(v){ lgTod26App.addTo(map); } else { map.removeLayer(lgTod26App); map.removeLayer(lgTod26M1); } syncTodLabelVisibility(); }); }
       if(chkMap.metro){ chkMap.metro.addEventListener('change', e => { const v=e.target.checked; if(v) lgTod26Hub.addTo(map); else map.removeLayer(lgTod26Hub); }); }
@@ -1684,10 +1680,10 @@ qEl.addEventListener('input', () => {
         const z = item.zObj;
         if(z.group === 'approved'){
           if(!map.hasLayer(lgTod26App)) lgTod26App.addTo(map);
-          const cb = document.getElementById('chk-tod26-app'); if(cb) cb.checked = true;
+          if(typeof chkMap!=='undefined' && chkMap.tod) chkMap.tod.checked = true;
         } else {
           if(!map.hasLayer(lgTod26M1)) lgTod26M1.addTo(map);
-          const cb = document.getElementById('chk-tod26-m1'); if(cb) cb.checked = true;
+          if(typeof chkMap!=='undefined' && chkMap.tod) chkMap.tod.checked = true;
         }
         syncTodLabelVisibility();
         map.flyTo(z.center, 14, {duration: 0.65});
