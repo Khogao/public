@@ -2,42 +2,386 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trang và bản đồ công khai</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cổng Bản đồ Quy hoạch TP.HCM &amp; Thủ Thiêm (2026)</title>
+<meta name="description" content="Danh mục bản đồ tương tác Quy hoạch tổng thể TP.HCM 100 năm (QĐ 7308), Quy hoạch 2040–2060 (QĐ 1125), Thủ Thiêm 1/2000, mạng lưới Metro–TOD và 350 dự án Nghị quyết 171.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f1b33'/%3E%3Cpath d='M8 10l5-2 6 2 5-2v14l-5 2-6-2-5 2V10z' fill='none' stroke='%23f3cf7a' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M13 8v14M19 10v14' stroke='%23f3cf7a' stroke-width='1.8'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
 <style>
-  body { margin: 0; background: #fff; color: #1a1a1a; font: 1.125rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  main { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
-  h1 { margin: 0 0 .5rem; font-size: 1.75rem; line-height: 1.25; }
-  h2 { margin: 1.75rem 0 .4rem; font-size: 1rem; text-transform: uppercase; letter-spacing: .04em; color: #475569; }
-  ul { margin: 0; padding: 0; list-style: none; }
-  li { border-top: 1px solid #d9d9d9; }
-  li a { display: block; padding: .875rem 0; color: #0b57d0; text-decoration: none; overflow-wrap: anywhere; }
-  li a:hover { text-decoration: underline; }
-  li small { display: block; font-size: .875rem; color: #475569; margin-top: .15rem; }
-  #danh-muc:has(li) + #trong { display: none; }
-
-/*RESP26_UW_CSS_START*/
-main{max-width:min(54rem,92vw);padding:clamp(1.25rem,3vw,2.75rem) max(1.1rem,env(safe-area-inset-left))}
-li a{min-height:44px}
-@media (min-width:1920px){
-  main{max-width:60rem}
+:root{
+  --navy:#0f1b33;
+  --navy-2:#192c50;
+  --gold:#c69a3b;
+  --gold-soft:rgba(198,154,59,.16);
+  --teal:#0f766e;
+  --teal-soft:#f0fdfa;
+  --bg:#f4f6f9;
+  --card:#ffffff;
+  --ink:#0f172a;
+  --mut:#475569;
+  --line:rgba(15,27,51,.11);
+  --line-strong:rgba(15,27,51,.22);
+  --disp:"Cormorant Garamond",Georgia,serif;
+  --body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
 }
-/*RESP26_UW_CSS_END*/
+*{box-sizing:border-box}
+html,body{
+  margin:0;padding:0;min-height:100%;
+  background:var(--bg);color:var(--ink);
+  font:400 15px/1.55 var(--body);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:rgba(198,154,59,.26);color:var(--navy)}
+
+.hero{
+  background:linear-gradient(135deg,#0b1428 0%,#142648 62%,#103844 100%);
+  color:#fff;
+  border-bottom:2.5px solid var(--gold);
+  padding:clamp(26px,4vw,44px) max(18px,env(safe-area-inset-left)) clamp(22px,3.2vw,34px);
+}
+.wrap{
+  max-width:min(1180px,94vw);
+  margin:0 auto;
+}
+.hero-inner{
+  display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 24px;
+}
+.hero-copy{max-width:720px}
+.hero h1{
+  margin:0;
+  font:700 clamp(26px,3.6vw,40px)/1.12 var(--disp);
+  letter-spacing:-.01em;
+  color:#fff;
+  text-wrap:balance;
+}
+.hero p{
+  margin:10px 0 0;
+  color:#cbd5e1;
+  font-size:clamp(13.5px,1.2vw,15px);
+  max-width:62ch;
+}
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:10px;
+}
+.hstat{
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.15);
+  border-radius:10px;
+  padding:9px 13px;
+  min-width:108px;
+}
+.hstat b{
+  display:block;
+  font:700 18px/1.15 var(--body);
+  color:#f3cf7a;
+  font-variant-numeric:tabular-nums;
+}
+.hstat span{
+  display:block;
+  font-size:11.5px;
+  color:#cbd5e1;
+  margin-top:2px;
+}
+
+main{
+  padding:clamp(20px,3vw,36px) max(18px,env(safe-area-inset-left)) clamp(36px,5vw,56px);
+}
+.sec{margin-bottom:clamp(24px,3.2vw,34px)}
+.sec:last-child{margin-bottom:0}
+.sec-head{
+  display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 14px;
+  margin:0 0 14px;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--line);
+}
+.sec-head h2{
+  margin:0;
+  font:700 13px/1.3 var(--body);
+  text-transform:uppercase;
+  letter-spacing:.08em;
+  color:var(--navy);
+}
+.sec-head span{
+  font-size:12.5px;
+  color:var(--mut);
+}
+
+.grid-2{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:14px;
+}
+.grid-3{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:14px;
+}
+.span-full{grid-column:1 / -1}
+
+.card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:12px;
+  padding:18px 20px;
+  min-height:132px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:14px;
+  color:var(--ink);
+  text-decoration:none;
+  box-shadow:0 1px 2px rgba(15,27,51,.04),0 4px 14px rgba(15,27,51,.04);
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+  transition:transform .2s var(--ease),border-color .18s var(--ease),box-shadow .22s var(--ease),background-color .18s var(--ease);
+}
+.card:hover{
+  transform:translateY(-2px);
+  border-color:rgba(15,118,110,.45);
+  box-shadow:0 6px 22px rgba(15,27,51,.10),0 1px 3px rgba(15,27,51,.06);
+}
+.card:active{
+  transform:translateY(0) scale(.988);
+  transition-duration:.1s;
+}
+.card:focus-visible{
+  outline:2.5px solid var(--teal);
+  outline-offset:2px;
+}
+.card.primary{
+  background:linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%);
+  border-color:rgba(198,154,59,.42);
+}
+.card.primary:hover{
+  border-color:var(--gold);
+}
+
+.card-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+}
+.tag{
+  display:inline-flex;align-items:center;
+  padding:3px 9px;border-radius:99px;
+  font:700 11px/1.25 var(--body);
+  letter-spacing:.02em;
+  white-space:nowrap;
+}
+.tag.gold{background:#fef3c7;color:#92400e;border:1px solid rgba(217,119,6,.25)}
+.tag.teal{background:#ccfbf1;color:#115e59;border:1px solid rgba(15,118,110,.22)}
+.tag.navy{background:#e2e8f0;color:#0f1b33;border:1px solid rgba(15,27,51,.14)}
+
+.arrow{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:28px;height:28px;border-radius:99px;flex:none;
+  background:#f1f5f9;color:var(--navy);
+  transition:transform .2s var(--ease),background-color .18s var(--ease),color .18s var(--ease);
+}
+.card:hover .arrow{
+  transform:translateX(3px);
+  background:var(--navy);
+  color:#f3cf7a;
+}
+
+.card h3{
+  margin:0;
+  font:700 17px/1.3 var(--body);
+  color:var(--navy);
+  letter-spacing:-.01em;
+}
+.card p{
+  margin:6px 0 0;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--mut);
+}
+.meta{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-top:4px;
+}
+.chip{
+  display:inline-flex;align-items:center;
+  padding:3px 8px;border-radius:6px;
+  background:#f1f5f9;color:#334155;
+  font:500 11.5px/1.2 var(--body);
+  font-variant-numeric:tabular-nums;
+}
+
+.foot{
+  margin-top:clamp(20px,3vw,32px);
+  padding-top:14px;
+  border-top:1px solid var(--line);
+  display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;
+  font-size:12.5px;
+  color:var(--mut);
+}
+
+@media (max-width:960px){
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  .grid-2,.grid-3{grid-template-columns:1fr}
+  .card{padding:16px;min-height:auto}
+  .hero-stats{width:100%}
+  .hstat{flex:1 1 92px;min-width:0}
+}
+@media (min-width:1920px){
+  .wrap{max-width:1360px}
+}
+@media (min-width:2500px){
+  .wrap{max-width:1520px}
+  .grid-2{gap:18px}
+  .grid-3{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+  .card,.arrow{transition:none!important}
+  .card:hover,.card:active{transform:none!important}
+  .card:hover .arrow{transform:none!important}
+}
 </style>
 </head>
 <body>
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <h1>Bản đồ Quy hoạch TP.HCM &amp; Thủ Thiêm</h1>
+      <p>Hệ thống bản đồ tương tác tra cứu Quy hoạch tổng thể TP.HCM 100 năm (QĐ 7308), Quy hoạch 2040–2060 (QĐ 1125), phân khu Thủ Thiêm 1/2000, hành lang Metro–TOD và 350 dự án Nghị quyết 171.</p>
+    </div>
+    <div class="hero-stats" aria-label="Tổng quan dữ liệu">
+      <div class="hstat"><b>6</b><span>Bản đồ &amp; bảng tra cứu</span></div>
+      <div class="hstat"><b>168</b><span>Phường / xã TP.HCM mới</span></div>
+      <div class="hstat"><b>350</b><span>Dự án NQ 171 hợp nhất</span></div>
+    </div>
+  </div>
+</header>
+
 <main>
-  <h1>Trang và bản đồ công khai</h1>
-  <p>Danh mục các trang và bản đồ quy hoạch TP.HCM &amp; Thủ Thiêm được chia sẻ công khai.</p>
-  <ul id="danh-muc">
-    <li><a href="ttqh-hcm/">Tra cứu Thông tin Quy hoạch TP.HCM 2026 (Kiểu TTQH)<small>Độ mờ 0–100% trên vệ tinh · QĐ 7308 ↔ QĐ 1125 · Sổ hồng (X,Y) · 8 vùng TOD · 350 DA NQ 171</small></a></li>
-    <li><a href="qh-tphcm-pro/">Bản đồ Quy hoạch TP.HCM 100 năm &amp; 2040–2060 — Pro Studio<small>Đồng đều 168 phường/xã toàn TP.HCM · QĐ 7308 · QĐ 1125 · 350 DA NQ 171 · TOD 2026</small></a></li>
-    <li><a href="nq171-danh-muc.html">Danh mục Tổng hợp 350 Dự án Nghị quyết 171 TP.HCM (2025–2026)<small>Bảng lọc theo 6 đợt NQ HĐND (NQ 151, 125, 10, 512, 453, 424), phường/xã mới &amp; chủ đầu tư</small></a></li>
-    <li><a href="thu-thiem/">Bản đồ Quy hoạch Thủ Thiêm — Phân khu 1/2000 &amp; Tầm nhìn 100 năm<small>234 lô đất chi tiết, Khu lõi VIFC, Đấu giá 2026 &amp; vùng TOD Ga Thủ Thiêm</small></a></li>
-    <li><a href="qh100-pro/">Bản đồ Quy hoạch Thủ Thiêm — QH100 Pro Studio<small>Phủ nền vệ tinh QĐ 7308 &amp; QĐ 1125, ranh TOD và 32 dự án NQ 171 lân cận</small></a></li>
-    <li><a href="metro-tod-qhc2026-pro/">Bản đồ Mạng lưới Metro &amp; TOD TP.HCM — QHC 2026 Pro Studio<small>29 tuyến ĐSĐT (QĐ 1125 &amp; QĐ 7308), 353 nhà ga, 16 depot và hành lang TOD</small></a></li>
-  </ul>
-  <p id="trong">Chưa có mục nào.</p>
+  <div class="wrap">
+    <section class="sec" aria-labelledby="sec-city">
+      <div class="sec-head">
+        <h2 id="sec-city">Toàn TP.HCM — Quy hoạch 100 năm &amp; Nghị quyết 171</h2>
+        <span>Hiển thị đồng đều 168 phường/xã · Đối chiếu QĐ 7308 &amp; QĐ 1125</span>
+      </div>
+      <div class="grid-2" id="danh-muc">
+        <a class="card primary" href="ttqh-hcm/">
+          <div>
+            <div class="card-top">
+              <span class="tag gold">Khuyên dùng · Kiểu TTQH</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </div>
+            <h3>Tra cứu Thông tin Quy hoạch TP.HCM 2026</h3>
+            <p>Kéo thanh độ mờ 0–100% trực tiếp trên nền vệ tinh, bấm bất kỳ vị trí để mở Phiếu thông tin quy hoạch và nhập tọa độ Sổ hồng (X, Y).</p>
+          </div>
+          <div class="meta">
+            <span class="chip">Độ mờ 0–100%</span>
+            <span class="chip">Sổ hồng (X, Y)</span>
+            <span class="chip">8 vùng TOD</span>
+            <span class="chip">350 DA NQ 171</span>
+          </div>
+        </a>
+
+        <a class="card primary" href="qh-tphcm-pro/">
+          <div>
+            <div class="card-top">
+              <span class="tag teal">Toàn thành phố · Pro Studio</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </div>
+            <h3>Bản đồ Quy hoạch TP.HCM 100 năm &amp; 2040–2060</h3>
+            <p>Phân tích đa lớp toàn TP.HCM với công cụ đo khoảng cách, đo diện tích, so sánh QĐ 7308 vs QĐ 1125, lọc 26 loại đất và tab dự án NQ 171.</p>
+          </div>
+          <div class="meta">
+            <span class="chip">168 phường/xã</span>
+            <span class="chip">Đo khoảng cách &amp; S</span>
+            <span class="chip">26 loại đất</span>
+            <span class="chip">TOD 2026</span>
+          </div>
+        </a>
+
+        <a class="card span-full" href="nq171-danh-muc.html">
+          <div>
+            <div class="card-top">
+              <span class="tag navy">Bảng tra cứu &amp; Xuất Excel</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </div>
+            <h3>Danh mục Tổng hợp 350 Dự án Nghị quyết 171 TP.HCM (2025–2026)</h3>
+            <p>Tổng hợp và kiểm toán khử trùng lặp toàn bộ 6 Nghị quyết HĐND (NQ 151, 125, 10, 512, 453, 424) từ 358 khu đất gốc → 350 dự án hợp nhất (2.361,67 ha), lọc theo đợt, phường/xã mới, chủ đầu tư và xuất CSV.</p>
+          </div>
+          <div class="meta">
+            <span class="chip">6 đợt NQ HĐND</span>
+            <span class="chip">2.361,67 ha ròng</span>
+            <span class="chip">927.596 tỷ vốn</span>
+            <span class="chip">Xuất CSV / In PDF</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="sec-special">
+      <div class="sec-head">
+        <h2 id="sec-special">Chuyên đề Thủ Thiêm &amp; Mạng lưới Metro–TOD</h2>
+        <span>Phân khu chi tiết 1/2000, VIFC, Đấu giá 2026 và 29 tuyến ĐSĐT</span>
+      </div>
+      <div class="grid-3">
+        <a class="card" href="thu-thiem/">
+          <div>
+            <div class="card-top">
+              <span class="tag gold">Chi tiết 1/2000</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </div>
+            <h3>Quy hoạch Thủ Thiêm — 1/2000 &amp; 100 năm</h3>
+            <p>Tra cứu chỉ tiêu từng ô trong 234 lô đất (diện tích, tầng cao, FAR), Khu lõi VIFC, 8 lô đấu giá 2026 và bán kính TOD Ga Thủ Thiêm.</p>
+          </div>
+          <div class="meta">
+            <span class="chip">234 lô đất</span>
+            <span class="chip">Khu lõi VIFC</span>
+            <span class="chip">Đấu giá 2026</span>
+          </div>
+        </a>
+
+        <a class="card" href="qh100-pro/">
+          <div>
+            <div class="card-top">
+              <span class="tag teal">Vệ tinh · Thủ Thiêm</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </div>
+            <h3>Thủ Thiêm — QH100 Pro Studio</h3>
+            <p>Phủ lớp quy hoạch QĐ 7308 &amp; QĐ 1125 trực tiếp trên vệ tinh quanh bán đảo Thủ Thiêm, ranh TOD và 32 dự án NQ 171 lân cận.</p>
+          </div>
+          <div class="meta">
+            <span class="chip">QĐ 7308 ↔ QĐ 1125</span>
+            <span class="chip">32 DA NQ 171</span>
+            <span class="chip">Ranh TOD</span>
+          </div>
+        </a>
+
+        <a class="card" href="metro-tod-qhc2026-pro/">
+          <div>
+            <div class="card-top">
+              <span class="tag navy">Hạ tầng · Metro &amp; TOD</span>
+              <span class="arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg></span>
+            </div>
+            <h3>Mạng lưới Metro &amp; TOD TP.HCM — QHC 2026</h3>
+            <p>Toàn cảnh 29 tuyến đường sắt đô thị (QĐ 1125 &amp; QĐ 7308), 353 nhà ga, 16 khu depot và các vùng hành lang phát triển TOD.</p>
+          </div>
+          <div class="meta">
+            <span class="chip">29 tuyến ĐSĐT</span>
+            <span class="chip">353 nhà ga</span>
+            <span class="chip">16 depot</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>Tối ưu đa màn hình: iPhone · iPad · Laptop · Ultrawide 21:9 / 32:9</span>
+      <span>Tài liệu tra cứu tham khảo · Cập nhật tháng 12/2026</span>
+    </footer>
+  </div>
 </main>
 </body>
 </html>

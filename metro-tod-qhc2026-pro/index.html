@@ -191,7 +191,7 @@
   padding:8px 11px;border-radius:10px;border:1.5px solid #0f766e;
   background:linear-gradient(135deg,#f0fdfa,#ecfeff);color:#115e59;
   font:700 12.2px 'Be Vietnam Pro',sans-serif;cursor:pointer;margin-bottom:6px;
-  transition:all .16s ease;min-height:40px;
+  transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),box-shadow .18s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);min-height:40px;
 }
 .p171-toggle.off{border-color:#cbd5e1;background:#f8fafc;color:#475569}
 .p171-sw{
@@ -324,6 +324,45 @@ html,body,.app,#map{height:100dvh}
   .icard{width:460px!important}
 }
 /*RESP26_UW_CSS_END*/
+
+/*FEEL26_CRAFT_START*/
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:rgba(198,154,59,.24);color:#0f1b33}
+button,a,input,select,[role="button"],.chip,.qchip,.lpill,.btn,.tab,.hit,.acitem,.leaflet-control-zoom a{
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+[tabindex]:focus-visible,.chip:focus-visible,.qchip:focus-visible,.lpill:focus-visible,.btn:focus-visible{
+  outline:2px solid #0f766e!important;outline-offset:2px!important
+}
+button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:active,
+.seg button:active,.leaflet-control-zoom a:active{
+  transform:scale(.97);transition-duration:.09s!important
+}
+.kpi .kv,.stats,.coord,.op-val,.cnt,.num,#hdr-cnt,#hdr-sum,td.num,th.num{
+  font-variant-numeric:tabular-nums
+}
+.panel,.sb,.side,.sheet,#sheet,.legpop,#legpop,#hits,.aclist,.tbl-scroll,.card-scroll{
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(15,27,51,.22) transparent
+}
+.panel::-webkit-scrollbar,.sb::-webkit-scrollbar,.side::-webkit-scrollbar,.sheet::-webkit-scrollbar,
+#sheet::-webkit-scrollbar,.legpop::-webkit-scrollbar,#legpop::-webkit-scrollbar,#hits::-webkit-scrollbar,
+.aclist::-webkit-scrollbar,.tbl-scroll::-webkit-scrollbar{width:6px;height:6px}
+.panel::-webkit-scrollbar-thumb,.sb::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb,
+.sheet::-webkit-scrollbar-thumb,#sheet::-webkit-scrollbar-thumb,.legpop::-webkit-scrollbar-thumb,
+#legpop::-webkit-scrollbar-thumb,#hits::-webkit-scrollbar-thumb,.aclist::-webkit-scrollbar-thumb,
+.tbl-scroll::-webkit-scrollbar-thumb{background:rgba(15,27,51,.22);border-radius:99px}
+.panel::-webkit-scrollbar-thumb:hover,.sb::-webkit-scrollbar-thumb:hover,.legpop::-webkit-scrollbar-thumb:hover{
+  background:rgba(15,27,51,.38)
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important
+  }
+}
+/*FEEL26_CRAFT_END*/
 </style>
 </head>
 <body>
@@ -337,7 +376,7 @@ html,body,.app,#map{height:100dvh}
       
     </div>
     <div class="sb">
-      <input id="q" class="find" type="search" placeholder="Tìm lô Thủ Thiêm, phường/xã, ga Metro, hoặc dán lat, lng…">
+      <input id="q" class="find" type="search" placeholder="Tìm lô Thủ Thiêm, phường/xã, ga Metro, hoặc dán lat, lng…" spellcheck="false">
       <div id="hits" class="hits"></div>
 
       <div class="sec"><span>Thời kỳ Quy hoạch</span><span id="opv">65%</span></div>
@@ -1285,7 +1324,7 @@ qEl.addEventListener('input', () => {
 
   // Hide busy TOD labels when zoomed way out (< 11) for crisp cartography
   function syncTodLabelVisibility(){
-    const show = map.getZoom() >= 11;
+    const show = map.getZoom() >= 13;
     document.querySelectorAll('.tod26-lbl-wrap').forEach(el => { el.style.display = show ? '' : 'none'; });
   }
   map.on('zoomend', syncTodLabelVisibility);

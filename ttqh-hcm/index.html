@@ -116,7 +116,7 @@ html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;font:400 var
   display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:99px;
   border:1px solid #cbd5e1;background:rgba(255,255,255,.95);color:#334155;
   font:600 var(--t-sm) var(--font);cursor:pointer;box-shadow:0 2px 8px rgba(15,27,51,.1);
-  min-height:36px;white-space:nowrap;transition:all .14s;
+  min-height:36px;white-space:nowrap;transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),box-shadow .18s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);
 }
 .lpill .dot{width:8px;height:8px;border-radius:50%;flex:none}
 .lpill.on{background:var(--navy);color:#fff;border-color:var(--navy)}
@@ -345,6 +345,45 @@ html,body,#map{height:100dvh}
   .leaflet-control-zoom{margin:0 0 22px max(20px,calc((100vw - 2160px)/2))!important}
 }
 /*RESP26_UW_CSS_END*/
+
+/*FEEL26_CRAFT_START*/
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:rgba(198,154,59,.24);color:#0f1b33}
+button,a,input,select,[role="button"],.chip,.qchip,.lpill,.btn,.tab,.hit,.acitem,.leaflet-control-zoom a{
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+[tabindex]:focus-visible,.chip:focus-visible,.qchip:focus-visible,.lpill:focus-visible,.btn:focus-visible{
+  outline:2px solid #0f766e!important;outline-offset:2px!important
+}
+button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:active,
+.seg button:active,.leaflet-control-zoom a:active{
+  transform:scale(.97);transition-duration:.09s!important
+}
+.kpi .kv,.stats,.coord,.op-val,.cnt,.num,#hdr-cnt,#hdr-sum,td.num,th.num{
+  font-variant-numeric:tabular-nums
+}
+.panel,.sb,.side,.sheet,#sheet,.legpop,#legpop,#hits,.aclist,.tbl-scroll,.card-scroll{
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(15,27,51,.22) transparent
+}
+.panel::-webkit-scrollbar,.sb::-webkit-scrollbar,.side::-webkit-scrollbar,.sheet::-webkit-scrollbar,
+#sheet::-webkit-scrollbar,.legpop::-webkit-scrollbar,#legpop::-webkit-scrollbar,#hits::-webkit-scrollbar,
+.aclist::-webkit-scrollbar,.tbl-scroll::-webkit-scrollbar{width:6px;height:6px}
+.panel::-webkit-scrollbar-thumb,.sb::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb,
+.sheet::-webkit-scrollbar-thumb,#sheet::-webkit-scrollbar-thumb,.legpop::-webkit-scrollbar-thumb,
+#legpop::-webkit-scrollbar-thumb,#hits::-webkit-scrollbar-thumb,.aclist::-webkit-scrollbar-thumb,
+.tbl-scroll::-webkit-scrollbar-thumb{background:rgba(15,27,51,.22);border-radius:99px}
+.panel::-webkit-scrollbar-thumb:hover,.sb::-webkit-scrollbar-thumb:hover,.legpop::-webkit-scrollbar-thumb:hover{
+  background:rgba(15,27,51,.38)
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important
+  }
+}
+/*FEEL26_CRAFT_END*/
 </style>
 </head>
 <body>
@@ -363,7 +402,7 @@ html,body,#map{height:100dvh}
       <div class="search-in-wrap" id="s-wrap">
         <span class="mob-badge" aria-hidden="true">QH</span>
         <span class="search-ic" aria-hidden="true"><svg class="ui-ico sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
-        <input type="search" id="q" autocomplete="off" placeholder="Tìm địa chỉ, phường, 171, Sổ hồng (X,Y)…">
+        <input type="search" id="q" autocomplete="off" placeholder="Tìm địa chỉ, phường, 171, Sổ hồng (X,Y)…" spellcheck="false">
         <button type="button" id="q-clr" aria-label="Xóa">×</button>
       </div>
       <div id="hits"></div>
@@ -802,7 +841,7 @@ html,body,#map{height:100dvh}
   function syncZoomLabels(){
     const z = map.getZoom();
     const isMob = typeof window !== 'undefined' && window.innerWidth <= 920;
-    const todMin = isMob ? 12 : 11;
+    const todMin = isMob ? 14 : 13;
     const wardMin = isMob ? 13 : 12;
     document.querySelectorAll('.tod-lbl-wrap').forEach(el => { el.style.display = z >= todMin ? '' : 'none'; });
     if(z >= wardMin && map.hasLayer(lgWards)){ if(!map.hasLayer(lgWardLbls)) lgWardLbls.addTo(map); }
@@ -1268,5 +1307,30 @@ html,body,#map{height:100dvh}
 })();
 /*RESP26_UW_JS_END*/
 </script>
+
+<!--FEEL26_KEYS_START-->
+<script>
+(function(){
+  if(window.__feel26Keys) return;
+  window.__feel26Keys = true;
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    var inField = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+    if(e.key === '/' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey){
+      var q = document.getElementById('q');
+      if(q){ e.preventDefault(); q.focus(); q.select(); }
+    } else if(e.key === 'Escape'){
+      var q = document.getElementById('q');
+      if(q && document.activeElement === q){
+        if(q.value){ q.value = ''; q.dispatchEvent(new Event('input', {bubbles:true})); }
+        q.blur();
+      }
+      var hits = document.getElementById('hits');
+      if(hits) hits.style.display = 'none';
+    }
+  });
+})();
+</script>
+<!--FEEL26_KEYS_END-->
 </body>
 </html>

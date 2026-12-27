@@ -32,7 +32,7 @@ h1{margin:0;font:700 clamp(24px,3.2vw,36px)/1.18 var(--disp);letter-spacing:.01e
 .btn{
   display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;
   font:600 12.5px var(--body);cursor:pointer;border:1px solid transparent;min-height:40px;white-space:nowrap;
-  transition:all .15s ease;
+  transition:background-color .16s cubic-bezier(.22,1,.36,1),border-color .16s cubic-bezier(.22,1,.36,1),color .16s cubic-bezier(.22,1,.36,1),box-shadow .18s cubic-bezier(.22,1,.36,1),opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);
 }
 .btn-gold{background:var(--gold);color:#0b1428;border-color:#d9b35d}
 .btn-gold:hover{background:#c99d43;text-decoration:none}
@@ -148,6 +148,56 @@ html,body{max-width:100vw;overflow-x:hidden}
   .wrap{max-width:min(1720px,92vw)!important}
 }
 /*RESP26_UW_CSS_END*/
+
+/*FEEL26_CRAFT_START*/
+:root{--ease-out:cubic-bezier(.22,1,.36,1)}
+html,body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility}
+::selection{background:rgba(198,154,59,.24);color:#0f1b33}
+button,a,input,select,[role="button"],.chip,.qchip,.lpill,.btn,.tab,.hit,.acitem,.leaflet-control-zoom a{
+  touch-action:manipulation;-webkit-tap-highlight-color:transparent
+}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+[tabindex]:focus-visible,.chip:focus-visible,.qchip:focus-visible,.lpill:focus-visible,.btn:focus-visible{
+  outline:2px solid #0f766e!important;outline-offset:2px!important
+}
+button:not(:disabled):active,.btn:active,.chip:active,.qchip:active,.lpill:active,
+.seg button:active,.leaflet-control-zoom a:active{
+  transform:scale(.97);transition-duration:.09s!important
+}
+.kpi .kv,.stats,.coord,.op-val,.cnt,.num,#hdr-cnt,#hdr-sum,td.num,th.num{
+  font-variant-numeric:tabular-nums
+}
+.panel,.sb,.side,.sheet,#sheet,.legpop,#legpop,#hits,.aclist,.tbl-scroll,.card-scroll{
+  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(15,27,51,.22) transparent
+}
+.panel::-webkit-scrollbar,.sb::-webkit-scrollbar,.side::-webkit-scrollbar,.sheet::-webkit-scrollbar,
+#sheet::-webkit-scrollbar,.legpop::-webkit-scrollbar,#legpop::-webkit-scrollbar,#hits::-webkit-scrollbar,
+.aclist::-webkit-scrollbar,.tbl-scroll::-webkit-scrollbar{width:6px;height:6px}
+.panel::-webkit-scrollbar-thumb,.sb::-webkit-scrollbar-thumb,.side::-webkit-scrollbar-thumb,
+.sheet::-webkit-scrollbar-thumb,#sheet::-webkit-scrollbar-thumb,.legpop::-webkit-scrollbar-thumb,
+#legpop::-webkit-scrollbar-thumb,#hits::-webkit-scrollbar-thumb,.aclist::-webkit-scrollbar-thumb,
+.tbl-scroll::-webkit-scrollbar-thumb{background:rgba(15,27,51,.22);border-radius:99px}
+.panel::-webkit-scrollbar-thumb:hover,.sb::-webkit-scrollbar-thumb:hover,.legpop::-webkit-scrollbar-thumb:hover{
+  background:rgba(15,27,51,.38)
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important
+  }
+}
+/*FEEL26_CRAFT_END*/
+
+/*FEEL26_EXTRA_START*/
+.controls{background:rgba(255,255,255,.94);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.tbl tbody tr{transition:background-color .14s var(--ease-out)}
+.tbl tbody tr:hover{background:#f0fdfa}
+.inp:focus,.sel:focus{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.15);outline:none}
+.chip{transition:background-color .14s var(--ease-out),border-color .14s var(--ease-out),color .14s var(--ease-out),transform .12s var(--ease-out)}
+.chip:hover:not(.act){border-color:#0f766e;color:#0f766e;background:#f0fdfa}
+.btn svg{width:15px;height:15px;flex:none;display:inline-block}
+.audit-scroll{position:relative;box-shadow:inset 0 -14px 14px -12px rgba(15,27,51,.14)}
+/*FEEL26_EXTRA_END*/
 </style>
 </head>
 <body>
@@ -160,9 +210,9 @@ html,body{max-width:100vw;overflow-x:hidden}
         <p class="sub">Trích xuất trực tiếp từ toàn bộ 6 phụ lục PDF chính thức (NQ 424, 453, 512/2025 &amp; NQ 10, 125, 151/2026), đã đối chiếu loại trừ 2 bản trùng ranh/điều chỉnh và gộp 5 cụm mở rộng cùng dự án (từ 358 khu đất gốc → <b>350 dự án hợp nhất · 2.361,67 ha ròng</b>).</p>
       </div>
       <div class="hero-acts">
-        <a class="btn btn-gold" id="btn-map-link" href="#">🗺 Mở trên Bản đồ TP.HCM 100 năm</a>
-        <button type="button" class="btn btn-ghost" id="btn-csv">⬇ Xuất CSV (Excel)</button>
-        <button type="button" class="btn btn-ghost" onclick="window.print()">🖨 In / Lưu PDF</button>
+        <a class="btn btn-gold" id="btn-map-link" href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg> Mở trên Bản đồ TP.HCM 100 năm</a>
+        <button type="button" class="btn btn-ghost" id="btn-csv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Xuất CSV (Excel)</button>
+        <button type="button" class="btn btn-ghost" onclick="window.print()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg> In / Lưu PDF</button>
       </div>
     </div>
     <div class="kpis" id="kpis"></div>
@@ -190,7 +240,7 @@ html,body{max-width:100vw;overflow-x:hidden}
         <div style="font-size:12.4px;color:var(--mut);margin-bottom:8px">
           Đối chiếu tên dự án, chủ đầu tư, phường/xã, bản vẽ hiện trạng vị trí và diện tích m² trên cả 6 phụ lục:
         </div>
-        <div class="tbl-scroll" style="max-height:275px;overflow-y:auto">
+        <div class="tbl-scroll audit-scroll" style="max-height:275px;overflow-y:auto">
           <table class="tbl" id="tbl-audit">
             <thead><tr><th>Xử lý</th><th>Mã gốc</th><th>Dự án / Địa bàn</th><th class="num">Ròng (ha)</th></tr></thead>
             <tbody></tbody>
@@ -207,7 +257,7 @@ html,body{max-width:100vw;overflow-x:hidden}
 
       <div class="controls">
         <div class="ctrl-row">
-          <input type="search" id="q" class="inp" placeholder="Tìm tên dự án, chủ đầu tư, phường/xã, mã NQ…">
+          <input type="search" id="q" class="inp" placeholder="Tìm tên dự án, chủ đầu tư, phường/xã, mã NQ…" spellcheck="false">
           <select id="sel-reg" class="sel">
             <option value="all">Tất cả khu vực cũ</option>
             <option value="hcm">TP.HCM (cũ)</option>
@@ -451,5 +501,30 @@ if(mapBtn) mapBtn.href = 'https://khogao.github.io/public/thu-thiem/' + ['sg','1
 
 render();
 </script>
+
+<!--FEEL26_KEYS_START-->
+<script>
+(function(){
+  if(window.__feel26Keys) return;
+  window.__feel26Keys = true;
+  document.addEventListener('keydown', function(e){
+    var tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : '';
+    var inField = tag === 'input' || tag === 'textarea' || tag === 'select' || (e.target && e.target.isContentEditable);
+    if(e.key === '/' && !inField && !e.ctrlKey && !e.metaKey && !e.altKey){
+      var q = document.getElementById('q');
+      if(q){ e.preventDefault(); q.focus(); q.select(); }
+    } else if(e.key === 'Escape'){
+      var q = document.getElementById('q');
+      if(q && document.activeElement === q){
+        if(q.value){ q.value = ''; q.dispatchEvent(new Event('input', {bubbles:true})); }
+        q.blur();
+      }
+      var hits = document.getElementById('hits');
+      if(hits) hits.style.display = 'none';
+    }
+  });
+})();
+</script>
+<!--FEEL26_KEYS_END-->
 </body>
 </html>
