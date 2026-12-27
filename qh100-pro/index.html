@@ -1317,10 +1317,10 @@ qEl.addEventListener('input', () => {
     const isApp = z.group === 'approved';
     const grp = isApp ? lgTod26App : lgTod26M1;
     const poly = L.polygon(z.pts, {
-      color: z.color,
+      color: isApp ? '#dc2626' : '#0891b2',
       weight: isApp ? 2.4 : 1.8,
       dashArray: isApp ? '9 5' : '4 5',
-      fillColor: z.color,
+      fillColor: isApp ? '#ef4444' : '#06b6d4',
       fillOpacity: isApp ? 0.13 : 0.08,
     }).addTo(grp);
     poly.on('click', e => {
@@ -1344,8 +1344,12 @@ qEl.addEventListener('input', () => {
 
   // 3 Underground Hubs (Ben Thanh, Tan Son Nhat, Thu Thiem)
   UP26.underground_hubs.forEach(h => {
-    const m = L.circleMarker([h.lat, h.lon], {
-      radius: 7, color: '#0f1b33', weight: 2.8, fillColor: '#facc15', fillOpacity: 0.98
+    const m = L.marker([h.lat, h.lon], {
+      icon: L.divIcon({
+        className: 'hub-dia-wrap',
+        html: '<span style="display:block;width:13px;height:13px;background:#facc15;border:2.2px solid #0f1b33;border-radius:2px;transform:translate(-50%,-50%) rotate(45deg);box-shadow:0 2px 6px rgba(15,27,51,.35)"></span>',
+        iconSize: [0, 0]
+      })
     }).addTo(lgTod26Hub);
     m.bindTooltip(`<b>⬇ ${esc(h.name)}</b>`, {direction:'top', offset:[0,-6]});
     m.on('click', e => {
@@ -1772,7 +1776,7 @@ qEl.addEventListener('input', () => {
       { id:'chk-tod26-hub', checked:true,  sw:'background:#facc15;border:2px solid #0f1b33', shape:'diamond', label:'2 Hub Không gian ngầm (Ga Thủ Thiêm · Bến Thành)', onChange: v => { if(v) lgTod26Hub.addTo(map); else map.removeLayer(lgTod26Hub); } },
     ] : [
       { id:'chk-nq171-26', checked:true,  sw:'background:#0f766e', shape:'dot', label:`Dự án phê duyệt NQ 171 (${UP26.nq171_projects.length} dự án hợp nhất)`, onChange: v => window.toggleNq171Layer(v) },
-      { id:'chk-tod26-app', checked:true,  sw:'background:#dc2626', shape:'box', label:'Ranh 8 khu TOD đã duyệt T12/2026 (1.406,9 ha)', onChange: v => { if(v) lgTod26App.addTo(map); else map.removeLayer(lgTod26App); } },
+      { id:'chk-tod26-app', checked:true,  sw:'background:rgba(220,38,38,.12);border:2.5px solid #dc2626', shape:'box', label:'Ranh 8 khu TOD đã duyệt T12/2026 (1.406,9 ha)', onChange: v => { if(v) lgTod26App.addTo(map); else map.removeLayer(lgTod26App); } },
       { id:'chk-tod26-m1',  checked:false, sw:'background:rgba(6,182,212,.14);border:2px dashed #06b6d4', shape:'box', label:'8 cụm TOD Metro 1 đang trình ranh (TTr 9097)', onChange: v => { if(v) lgTod26M1.addTo(map); else map.removeLayer(lgTod26M1); syncTodLabelVisibility(); } },
       { id:'chk-tod26-hub', checked:true,  sw:'background:#facc15;border:2px solid #0f1b33', shape:'diamond', label:'3 Hub Không gian ngầm (Bến Thành·TSN·Thủ Thiêm)', onChange: v => { if(v) lgTod26Hub.addTo(map); else map.removeLayer(lgTod26Hub); } },
     ];
@@ -1805,13 +1809,14 @@ qEl.addEventListener('input', () => {
         const gPol = UP26.policy.by_group[gid] || UP26.policy.by_group.dt;
         const todHit = findTodContaining(lat, lng);
         const w = (typeof findWard === 'function') ? findWard(lng, lat) : null;
-        const ward171 = w ? UP26.nq171_projects.filter(p => norm26(p.ward) === norm26(w.t)) : [];
+        const stripUnit26 = s => norm26(s).replace(/^(phuong|xa|dac khu)\s+/, '');
+        const ward171 = w ? UP26.nq171_projects.filter(p => stripUnit26(p.ward) === stripUnit26(w.t)) : [];
 
         const todBadge = todHit
-          ? `<div style="margin-bottom:5px;padding:5px 7px;border-radius:6px;background:${todHit.group==='approved'?'#fef2f2':'#eef2ff'};border:1px solid ${todHit.group==='approved'?'#fca5a5':'#a5b4fc'};color:${todHit.group==='approved'?'#991b1b':'#3730a3'};font-size:11.2px"><b>⚡ Thuộc ${esc(todHit.short)}</b> (${todHit.group==='approved'?'Đã duyệt ranh':'Đang trình ranh'}) · Tăng FAR ≤1,5× · Phí 1% (≤300m) / 0,5% từ 01/01/2027</div>`
+          ? `<div style="margin-bottom:5px;padding:5px 7px;border-radius:6px;background:${todHit.group==='approved'?'#fef2f2':'#ecfeff'};border:1px solid ${todHit.group==='approved'?'#fca5a5':'#67e8f9'};color:${todHit.group==='approved'?'#991b1b':'#155e75'};font-size:11.2px"><b>⚡ Thuộc ${esc(todHit.short)}</b> (${todHit.group==='approved'?'Đã duyệt ranh':'Đang trình ranh'}) · Tăng FAR ≤1,5× · Phí 1% (≤300m) / 0,5% từ 01/01/2027</div>`
           : '';
         const w171Line = ward171.length
-          ? `<div style="margin-bottom:5px;padding:5px 7px;border-radius:6px;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;font-size:11.2px"><b>✓ Phường/xã ${esc(w.t)} có ${ward171.length} dự án NQ 171 đã phê duyệt</b> — mở tab <b>${isTTScope?'NQ 171 quanh TT':'Dự án 171'}</b> để xem vị trí & chi tiết.</div>`
+          ? `<div style="margin-bottom:5px;padding:5px 7px;border-radius:6px;background:#f0fdfa;border:1px solid #99f6e4;color:#115e59;font-size:11.2px"><b>✓ ${esc(w.t)} có ${ward171.length} dự án NQ 171 đã phê duyệt</b> — mở tab <b>${isTTScope?'NQ 171 quanh TT':'Dự án 171'}</b> để xem vị trí & chi tiết.</div>`
           : '';
 
         addHtml += `
