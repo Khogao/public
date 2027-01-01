@@ -180,6 +180,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
 .kvrow span{color:var(--mut);flex-shrink:0}
 .kvrow b{color:var(--ink);text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
 .upd-body{padding:11px 12px;background:#fffdf5;font-size:12.5px;line-height:1.55;color:#0f172a}
+.hd-hist{background:#f8f6f0;color:var(--navy);border-bottom:1px solid var(--bd)}
+.hist-wrap{background:#fff;overflow-x:auto}
+.hist-tbl{width:100%;border-collapse:collapse;font-size:12px;line-height:1.45}
+.hist-tbl th{text-align:left;padding:6px 8px;background:#f8fafc;color:var(--mut);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid var(--bd)}
+.hist-tbl td{padding:7px 8px;border-bottom:1px dashed #e2e8f0;vertical-align:top;color:var(--ink)}
+.hist-tbl tr:last-child td{border-bottom:0}
+.hist-tbl tr.hist-now td{background:#fffdf5}
+.hist-tbl tr.hist-now td:first-child{border-left:3px solid var(--gold);font-weight:700;color:var(--navy)}
+.hist-dt{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600;color:var(--navy);font-size:11.5px}
+.hist-ref{font-size:11px;color:var(--mut);margin-top:2px}
 .prox-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;background:#fff;border:1px solid #e5dfd0;border-radius:8px;margin-top:6px}
 .prox-row b{font-size:12px;color:var(--navy);display:block}
 .prox-row small{font-size:11px;color:var(--mut)}
@@ -787,6 +797,11 @@ function renderOverview(){
   const inTodList = list.filter(p=>p.tier==='in_tod').sort((a,b)=>(b.ha||0)-(a.ha||0)).slice(0,8);
   const topTod = D.tods.slice(0,6);
 
+  const pHist = (p.ws && p.ws.length > 1)
+    ? p.ws.map(w => WAVE_CHRONO[w] || [w, 'Nghị quyết đợt ' + w, 'NQ ' + w + '/NQ-HĐND']).concat(p.note ? [['Hợp nhất', p.note, 'Khử trùng lặp NQ 171']] : [])
+    : [];
+  const pHistHtml = renderHistCard('3. Lịch sử biến động nghị quyết', pHist);
+
   document.getElementById('pbody').innerHTML = `
     <div class="card-sec">
       <div class="card-sec-hd hd-basic"><span>Thống kê bộ lọc hiện tại</span><span>${list.length} / ${D.projects.length}</span></div>
@@ -805,6 +820,46 @@ function renderOverview(){
     <div class="quick-list">
       ${inTodList.map(p => `<div class="qitem" onclick="window.__goProj('${p.id}')"><div><b>${esc(p.n)}</b><small>${esc(p.ward)} · ${fmt(p.ha,2)} ha · Ga ${esc(p.sta)} (${fmt(p.sta_km,2)} km)</small></div><span class="badge ${(WAVE_META[p.w]||WAVE_META['424']).cls}">NQ ${p.w}</span></div>`).join('')}
     </div>`;
+}
+
+const WAVE_CHRONO = {
+  '424': ['07/2025', 'Đưa vào danh mục thí điểm NQ 171 (Đợt 1/2025)', 'NQ 424/NQ-HĐND'],
+  '453': ['09/2025', 'Đưa vào danh mục thí điểm NQ 171 (Đợt 2/2025)', 'NQ 453/NQ-HĐND'],
+  '512': ['11/2025', 'Đưa vào danh mục thí điểm NQ 171 (Đợt 3/2025)', 'NQ 512/NQ-HĐND'],
+  '10':  ['02/2026', 'Đưa vào danh mục thí điểm NQ 171 (Đợt 1/2026)', 'NQ 10/NQ-HĐND'],
+  '125': ['30/10/2026', 'Đưa vào danh mục thí điểm NQ 171 (Đợt 2/2026 · 147 khu đất)', 'NQ 125/NQ-HĐND'],
+  '151': ['09/12/2026', 'Đưa vào danh mục thí điểm NQ 171 (Đợt 3/2026 · 23 khu đất)', 'NQ 151/NQ-HĐND']
+};
+function renderHistCard(title, rows){
+  if(!rows || !rows.length) return '';
+  return `<div class="card-sec">
+    <div class="card-sec-hd hd-hist"><span>${title} (${rows.length} mốc)</span><span style="font-size:11px;font-weight:600;color:var(--mut);text-transform:none">Mới nhất ↑</span></div>
+    <div class="hist-wrap"><table class="hist-tbl"><thead><tr><th>Thời điểm</th><th>Nội dung điều chỉnh / biến động</th></tr></thead><tbody>` +
+    rows.slice().reverse().map((r, i) => `<tr class="${i===0?'hist-now':''}"><td class="hist-dt">${esc(r[0])}</td><td><div>${esc(r[1])}</div><div class="hist-ref">${esc(r[2])}</div></td></tr>`).join('') +
+    `</tbody></table></div></div>`;
+}
+function getTodHistory(td){
+  if(td.id === 'TOD-TT') return [
+    ['26/06/2026', 'UBND TP.HCM phê duyệt ranh giới lập quy hoạch TOD Tổ hợp ga Thủ Thiêm (246,44 ha)', 'QĐ 3845/8345/QĐ-UBND'],
+    ['22/09/2026', 'Ban hành khung pháp lý lập quy hoạch & chỉ tiêu sử dụng đất khu vực TOD', 'NQ 56/2026/NQ-HĐND'],
+    ['07–16/12/2026', 'Tổ chức lấy ý kiến cộng đồng đồ án QHPK 1/2000 (P. Bình Trưng & P. An Khánh); giữ nguyên khu TĐC', 'UBND P. An Khánh · Bình Trưng'],
+    ['09/12/2026', 'HĐND TP.HCM thông qua NQ 145 cho phép mở rộng ranh TOD >1 km tránh cắt ô phố (hiệu lực 19/12/2026)', 'NQ 145/2026/NQ-HĐND'],
+    ['01/01/2027', 'Có hiệu lực cơ chế thu chuyển nhượng BĐS lần đầu trong vùng TOD đã duyệt (1% ≤300m / 0,5% phần còn lại)', 'NQ 144/2026/NQ-HĐND']
+  ];
+  if(td.id && td.id.startsWith('TOD-M2-')) return [
+    ['19/06/2026', 'UBND TP.HCM phê duyệt ranh giới lập quy hoạch 5 khu vực TOD dọc Metro số 2 (tổng 939,18 ha)', 'QĐ 3651/QĐ-UBND'],
+    ['22/09/2026', 'Ban hành khung chỉ tiêu TOD (tăng FAR gộp ≤1,5×, giảm bãi xe ≤50%)', 'NQ 56/2026/NQ-HĐND'],
+    ['01/01/2027', 'Hiệu lực NQ 144/2026 về phí chuyển nhượng BĐS lần đầu (áp dụng sau khi đồ án QHPK duyệt dự kiến 04/2027)', 'NQ 144/2026/NQ-HĐND']
+  ];
+  if(td.id === 'TOD-M3-HB' || td.id === 'TOD-TTLT-TD') return [
+    ['21/10/2026', 'UBND TP.HCM chấp thuận ranh giới lập quy hoạch 2 khu TOD trọng điểm (tổng 221,3 ha)', 'VB 10295/UBND-ĐT'],
+    ['01/01/2027', 'Đang điều chỉnh QHPK 1/2000; hiệu lực khung NQ 144 & NQ 145/2026/NQ-HĐND', 'NQ 144 · NQ 145/2026']
+  ];
+  if(td.id && td.id.startsWith('TOD-M1-')) return [
+    ['16/10/2026', 'Sở QHKT trình UBND TP.HCM xem xét chấp thuận ranh giới 8 khu/cụm TOD dọc Metro số 1 (12/14 ga)', 'TTr 9097/TTr-SQHKT'],
+    ['07/12/2026', 'Tiếp tục hoàn thiện hồ sơ trình ranh; dự kiến triển khai thí điểm đợt 1 và trình duyệt QHPK trong 2027', 'Sở QHKT TP.HCM']
+  ];
+  return [];
 }
 
 function selectProject(p, fly=true){
@@ -829,6 +884,11 @@ function selectProject(p, fly=true){
   const wm = WAVE_META[p.w]||WAVE_META['424'];
   document.getElementById('p-title').textContent = p.n;
   document.getElementById('p-sub').textContent = `Mã ${p.id} · ${p.ward} (${REG_LBL[p.reg]||p.reg})`;
+
+  const pHist = (p.ws && p.ws.length > 1)
+    ? p.ws.map(w => WAVE_CHRONO[w] || [w, 'Nghị quyết đợt ' + w, 'NQ ' + w + '/NQ-HĐND']).concat(p.note ? [['Hợp nhất', p.note, 'Khử trùng lặp NQ 171']] : [])
+    : [];
+  const pHistHtml = renderHistCard('3. Lịch sử biến động nghị quyết', pHist);
 
   document.getElementById('pbody').innerHTML = `
     <div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -869,6 +929,8 @@ function selectProject(p, fly=true){
       </div>
     </div>
 
+    ${pHistHtml}
+
     <a class="gmlink" target="_blank" rel="noopener" href="https://www.google.com/maps?q=${p.lat},${p.lon}">Mở vị trí trên Google Maps ↗</a>
     <button type="button" class="gmlink" style="cursor:pointer" onclick="renderOverview()">← Quay lại Tổng quan</button>
   `;
@@ -883,6 +945,11 @@ function selectTod(td){
   const nearby = D.projects.filter(p => p.tod_id === td.id && (p.tod_in || p.tod_km <= 3.0)).sort((a,b)=>a.tod_km-b.tod_km);
   document.getElementById('p-title').textContent = td.name;
   document.getElementById('p-sub').textContent = `${td.id} · ${td.ha?fmt(td.ha,2)+' ha':'Vùng TOD'}`;
+  const pHist = (p.ws && p.ws.length > 1)
+    ? p.ws.map(w => WAVE_CHRONO[w] || [w, 'Nghị quyết đợt ' + w, 'NQ ' + w + '/NQ-HĐND']).concat(p.note ? [['Hợp nhất', p.note, 'Khử trùng lặp NQ 171']] : [])
+    : [];
+  const pHistHtml = renderHistCard('3. Lịch sử biến động nghị quyết', pHist);
+
   document.getElementById('pbody').innerHTML = `
     <span class="badge b-tod" style="align-self:flex-start">Vùng TOD TP.HCM 2026</span>
     <div class="card-sec">
@@ -895,6 +962,7 @@ function selectTod(td){
         <div><b>Địa bàn:</b> ${esc(td.wards)}</div>
       </div>
     </div>
+    ${renderHistCard('Lịch sử điều chỉnh & pháp lý TOD', getTodHistory(td))}
     <div class="qgrp">Dự án NQ 171 trong / gần vùng TOD này (${nearby.length})</div>
     <div class="quick-list">
       ${nearby.length ? nearby.map(p => `<div class="qitem" onclick="window.__goProj('${p.id}')"><div><b>${esc(p.n)}</b><small>${p.tod_in?'Trong ranh TOD':fmt(p.tod_km,2)+' km'} · ${fmt(p.ha,2)} ha</small></div><span class="badge ${(WAVE_META[p.w]||WAVE_META['424']).cls}">NQ ${p.w}</span></div>`).join('') : '<div style="font-size:12px;color:var(--mut)">Chưa có dự án NQ 171 trong bán kính 3 km quanh vùng TOD này.</div>'}
@@ -908,6 +976,11 @@ function selectHub(h){
   map.setView([h.lat, h.lon], 15);
   document.getElementById('p-title').textContent = h.name;
   document.getElementById('p-sub').textContent = 'Hub Không gian ngầm trọng điểm TP.HCM';
+  const pHist = (p.ws && p.ws.length > 1)
+    ? p.ws.map(w => WAVE_CHRONO[w] || [w, 'Nghị quyết đợt ' + w, 'NQ ' + w + '/NQ-HĐND']).concat(p.note ? [['Hợp nhất', p.note, 'Khử trùng lặp NQ 171']] : [])
+    : [];
+  const pHistHtml = renderHistCard('3. Lịch sử biến động nghị quyết', pHist);
+
   document.getElementById('pbody').innerHTML = `
     <div class="card-sec">
       <div class="card-sec-hd hd-upd"><span>Thông tin Hub Không gian ngầm</span><span>${esc(h.id)}</span></div>
